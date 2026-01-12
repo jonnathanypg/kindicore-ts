@@ -31,10 +31,11 @@ export function AppSidebar() {
           <SidebarGroupLabel>Menú Principal</SidebarGroupLabel>
           {navItems.map((item) => (
             <SidebarMenuItem key={item.label}>
-              <Link href={item.href} passHref legacyBehavior>
+              <Link href={item.href} passHref>
                 <SidebarMenuButton
                   isActive={pathname === item.href}
                   tooltip={item.label}
+                  as="a"
                 >
                   <item.icon />
                   <span>{item.label}</span>
@@ -46,10 +47,11 @@ export function AppSidebar() {
            <SidebarGroupLabel>Herramientas IA</SidebarGroupLabel>
           {aiNavItems.map((item) => (
             <SidebarMenuItem key={item.label}>
-              <Link href={item.href} passHref legacyBehavior>
+              <Link href={item.href} passHref>
                 <SidebarMenuButton
                   isActive={pathname === item.href}
                   tooltip={item.label}
+                  as="a"
                 >
                   <item.icon />
                   <span>{item.label}</span>
