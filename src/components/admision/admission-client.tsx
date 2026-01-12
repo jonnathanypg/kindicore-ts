@@ -55,7 +55,7 @@ export function AdmissionClient() {
   );
 
   return (
-    <Card className="bg-card/20 backdrop-blur-xl border-border/20 shadow-lg">
+    <Card>
       <CardContent className="pt-6">
         <div className="flex flex-col md:flex-row items-center justify-between mb-4 gap-4">
             <Input 
