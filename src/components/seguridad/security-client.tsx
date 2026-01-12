@@ -29,10 +29,10 @@ export function SecurityClient() {
         <div className="flex justify-end mb-4">
             <Button><UserPlus className="mr-2"/> Nuevo Usuario</Button>
         </div>
-        <div className="border rounded-md overflow-hidden">
+        <div className="border rounded-md overflow-hidden bg-card/50 border-border/20 backdrop-blur-lg">
           <Table>
             <TableHeader>
-              <TableRow className="hidden md:table-row">
+              <TableRow className="hidden md:table-row hover:bg-transparent">
                 <TableHead>Nombre</TableHead>
                 <TableHead>ID de Usuario</TableHead>
                 <TableHead>Rol</TableHead>
@@ -43,7 +43,7 @@ export function SecurityClient() {
             <TableBody>
               {users.map((user) => (
                 <React.Fragment key={user.id}>
-                    <TableRow className="md:hidden flex flex-col p-4 space-y-2">
+                    <TableRow className="md:hidden flex flex-col p-4 space-y-2 border-b border-border/10">
                         <TableCell>
                             <div className="font-medium text-base">{user.name}</div>
                             <div className="text-sm text-muted-foreground">{user.id}</div>
@@ -56,12 +56,12 @@ export function SecurityClient() {
                         <TableCell className="text-left md:text-right">
                              <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
-                                <Button variant="outline" className="w-full md:w-auto mt-2">
+                                <Button variant="outline" className="w-full md:w-auto mt-2 bg-background/50">
                                     <MoreHorizontal className="mr-2 h-4 w-4" />
                                     Acciones
                                 </Button>
                                 </DropdownMenuTrigger>
-                                <DropdownMenuContent align="end">
+                                <DropdownMenuContent align="end" className="bg-background/80 backdrop-blur-lg border-border/30">
                                     <DropdownMenuLabel>Acciones</DropdownMenuLabel>
                                     <DropdownMenuItem>Editar Usuario</DropdownMenuItem>
                                     <DropdownMenuItem>Reasignar Centro</DropdownMenuItem>
@@ -69,7 +69,7 @@ export function SecurityClient() {
                             </DropdownMenu>
                         </TableCell>
                     </TableRow>
-                    <TableRow className="hidden md:table-row">
+                    <TableRow className="hidden md:table-row hover:bg-white/5">
                         <TableCell className="font-medium">{user.name}</TableCell>
                         <TableCell>{user.id}</TableCell>
                         <TableCell>
@@ -79,12 +79,12 @@ export function SecurityClient() {
                         <TableCell className="text-right">
                             <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
-                                <Button variant="ghost" className="h-8 w-8 p-0">
+                                <Button variant="ghost" className="h-8 w-8 p-0 hover:bg-white/10">
                                     <span className="sr-only">Abrir menú</span>
                                     <MoreHorizontal className="h-4 w-4" />
                                 </Button>
                                 </DropdownMenuTrigger>
-                                <DropdownMenuContent align="end">
+                                <DropdownMenuContent align="end" className="bg-background/80 backdrop-blur-lg border-border/30">
                                     <DropdownMenuLabel>Acciones</DropdownMenuLabel>
                                     <DropdownMenuItem>Editar Usuario</DropdownMenuItem>
                                     <DropdownMenuItem>Reasignar Centro</DropdownMenuItem>

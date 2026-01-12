@@ -23,10 +23,10 @@ export function OperationsClient() {
   return (
     <Card>
       <CardContent className="pt-6">
-        <div className="border rounded-md overflow-hidden">
+        <div className="border rounded-md overflow-hidden bg-card/50 border-border/20 backdrop-blur-lg">
           <Table>
             <TableHeader>
-              <TableRow className="hidden md:table-row">
+              <TableRow className="hidden md:table-row hover:bg-transparent">
                 <TableHead>ID</TableHead>
                 <TableHead>Tarea</TableHead>
                 <TableHead>Centro</TableHead>
@@ -37,7 +37,7 @@ export function OperationsClient() {
             <TableBody>
               {filteredTasks.map((item) => (
                 <React.Fragment key={item.id}>
-                    <TableRow className="md:hidden flex flex-col p-4 space-y-2">
+                    <TableRow className="md:hidden flex flex-col p-4 space-y-2 border-b border-border/10">
                         <TableCell className="font-mono text-xs"><span className="font-semibold text-sm md:hidden mr-2">ID:</span>{item.id}</TableCell>
                         <TableCell className="font-medium text-base">{item.task}</TableCell>
                         <TableCell><span className="font-semibold md:hidden mr-2">Centro:</span>{item.center}</TableCell>
@@ -49,7 +49,7 @@ export function OperationsClient() {
                             </Badge>
                         </TableCell>
                     </TableRow>
-                    <TableRow className="hidden md:table-row">
+                    <TableRow className="hidden md:table-row hover:bg-white/5">
                         <TableCell className="font-mono text-xs">{item.id}</TableCell>
                         <TableCell className="font-medium">{item.task}</TableCell>
                         <TableCell>{item.center}</TableCell>

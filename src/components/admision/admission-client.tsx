@@ -69,7 +69,7 @@ export function AdmissionClient() {
                 Nueva Postulación
             </Button>
         </div>
-        <div className="border rounded-md overflow-hidden bg-background/10 border-border/20">
+        <div className="border rounded-md overflow-hidden bg-card/50 border-border/20 backdrop-blur-lg">
             <div className="overflow-x-auto">
                 <Table>
                 <TableHeader>

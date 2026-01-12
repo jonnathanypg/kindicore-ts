@@ -33,7 +33,7 @@ export function RoleSwitcher() {
         <SelectTrigger className="w-auto border-0 bg-transparent shadow-none focus:ring-0">
             <SelectValue placeholder="Seleccionar Rol" />
         </SelectTrigger>
-        <SelectContent>
+        <SelectContent className="bg-background/80 backdrop-blur-lg border-border/30">
             <SelectItem value="admin">Admin Master (Todos los centros)</SelectItem>
             <SelectItem value="Centro Bahía">Coordinador (Centro Bahía)</SelectItem>
             <SelectItem value="Centro Guasmo">Coordinador (Centro Guasmo)</SelectItem>

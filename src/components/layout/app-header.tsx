@@ -2,6 +2,7 @@ import { SidebarTrigger } from "@/components/ui/sidebar"
 import { UserNav } from "./user-nav"
 import { RoleSwitcher } from "./role-switcher"
 import { ClientOnly } from "./client-only";
+import { ThemeSwitcher } from "./theme-switcher";
 
 export function AppHeader() {
   return (
@@ -12,6 +13,7 @@ export function AppHeader() {
             <RoleSwitcher />
           </ClientOnly>
         </div>
+        <ThemeSwitcher />
         <ClientOnly>
           <UserNav />
         </ClientOnly>

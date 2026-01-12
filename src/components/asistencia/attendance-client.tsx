@@ -105,11 +105,11 @@ export function AttendanceClient() {
             placeholder="Buscar por nombre..."
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
-            className="w-full md:max-w-sm"
+            className="w-full md:max-w-sm bg-background/50"
           />
           {role === 'admin' && (
             <Select value={centerFilter} onValueChange={setCenterFilter}>
-              <SelectTrigger className="w-full md:w-[180px]">
+              <SelectTrigger className="w-full md:w-[180px] bg-background/50">
                 <SelectValue placeholder="Filtrar por centro" />
               </SelectTrigger>
               <SelectContent>
@@ -120,10 +120,10 @@ export function AttendanceClient() {
             </Select>
           )}
         </div>
-        <div className="border rounded-md overflow-hidden">
+        <div className="border rounded-md overflow-hidden bg-card/50 border-border/20 backdrop-blur-lg">
           <Table>
             <TableHeader>
-              <TableRow className="hidden md:table-row">
+              <TableRow className="hidden md:table-row hover:bg-transparent">
                 <TableHead>Niño/a</TableHead>
                 <TableHead>Centro</TableHead>
                 <TableHead>Estado de Asistencia</TableHead>
@@ -135,7 +135,7 @@ export function AttendanceClient() {
                 const status = getChildStatus(child.id);
                 return (
                   <React.Fragment key={child.id}>
-                    <TableRow className="md:hidden flex flex-col p-4 space-y-2">
+                    <TableRow className="md:hidden flex flex-col p-4 space-y-2 border-b border-border/10">
                         <TableCell>
                             <div className="font-medium text-base">{child.name}</div>
                             <div className="text-sm text-muted-foreground">{child.id}</div>
@@ -154,12 +154,12 @@ export function AttendanceClient() {
                             </Badge>
                         </TableCell>
                         <TableCell className="text-left md:text-right">
-                             <Button variant="outline" size="sm" className="w-full" onClick={() => handleTakeAttendance(child)}>
+                             <Button variant="outline" size="sm" className="w-full bg-background/50" onClick={() => handleTakeAttendance(child)}>
                                 {status === "No Registrado" ? "Tomar Asistencia" : "Cambiar"}
                             </Button>
                         </TableCell>
                     </TableRow>
-                    <TableRow className="hidden md:table-row">
+                    <TableRow className="hidden md:table-row hover:bg-white/5">
                     <TableCell>
                       <div className="font-medium">{child.name}</div>
                       <div className="text-sm text-muted-foreground">{child.id}</div>
@@ -174,7 +174,7 @@ export function AttendanceClient() {
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right">
-                      <Button variant="outline" size="sm" onClick={() => handleTakeAttendance(child)}>
+                      <Button variant="outline" size="sm" className="bg-background/50" onClick={() => handleTakeAttendance(child)}>
                         {status === "No Registrado" ? "Tomar Asistencia" : "Cambiar"}
                       </Button>
                     </TableCell>
@@ -187,7 +187,7 @@ export function AttendanceClient() {
         </div>
 
         <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-            <DialogContent>
+            <DialogContent className="bg-background/80 backdrop-blur-lg">
                 <DialogHeader>
                     <DialogTitle>Registrar Asistencia para {selectedChild?.name}</DialogTitle>
                 </DialogHeader>

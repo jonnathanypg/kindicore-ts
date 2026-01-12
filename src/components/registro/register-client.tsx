@@ -59,15 +59,15 @@ export function RegisterClient() {
                 placeholder="Buscar por nombre o CI..."
                 value={filter}
                 onChange={(e) => setFilter(e.target.value)}
-                className="w-full md:max-w-sm"
+                className="w-full md:max-w-sm bg-background/50"
             />
             <div className="flex flex-col sm:flex-row items-center gap-2 w-full md:w-auto">
                 {role === 'admin' && (
                     <Select value={centerFilter} onValueChange={setCenterFilter} >
-                        <SelectTrigger className="w-full sm:w-[180px]">
+                        <SelectTrigger className="w-full sm:w-[180px] bg-background/50">
                             <SelectValue placeholder="Filtrar por centro" />
                         </SelectTrigger>
-                        <SelectContent>
+                        <SelectContent className="bg-background/80 backdrop-blur-lg border-border/30">
                             <SelectItem value="all">Todos los Centros</SelectItem>
                             <SelectItem value="Centro Bahía">Centro Bahía</SelectItem>
                             <SelectItem value="Centro Guasmo">Centro Guasmo</SelectItem>
@@ -80,10 +80,10 @@ export function RegisterClient() {
                 </Button>
             </div>
         </div>
-        <div className="border rounded-md overflow-hidden">
+        <div className="border rounded-md overflow-hidden bg-card/50 border-border/20 backdrop-blur-lg">
             <Table>
             <TableHeader>
-                <TableRow className="hidden md:table-row">
+                <TableRow className="hidden md:table-row hover:bg-transparent">
                 <TableHead>Cédula Identidad</TableHead>
                 <TableHead>Nombre Completo</TableHead>
                 <TableHead>Edad</TableHead>
@@ -95,7 +95,7 @@ export function RegisterClient() {
             <TableBody>
                 {filteredRecords.map((record) => (
                 <React.Fragment key={record.id}>
-                    <TableRow className="md:hidden flex flex-col p-4 space-y-2">
+                    <TableRow className="md:hidden flex flex-col p-4 space-y-2 border-b border-border/10">
                         <TableCell>
                             <div className="font-medium text-base">{record.name}</div>
                             <div className="text-sm text-muted-foreground">{record.id}</div>
@@ -111,12 +111,12 @@ export function RegisterClient() {
                         <TableCell className="text-left md:text-right">
                              <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
-                                <Button variant="outline" className="w-full md:w-auto mt-2">
+                                <Button variant="outline" className="w-full md:w-auto mt-2 bg-background/50">
                                     <MoreHorizontal className="mr-2 h-4 w-4" />
                                     Acciones
                                 </Button>
                                 </DropdownMenuTrigger>
-                                <DropdownMenuContent align="end">
+                                <DropdownMenuContent align="end" className="bg-background/80 backdrop-blur-lg border-border/30">
                                 <DropdownMenuLabel>Acciones</DropdownMenuLabel>
                                 <DropdownMenuItem>
                                     <FileEdit className="mr-2 h-4 w-4" />
@@ -132,7 +132,7 @@ export function RegisterClient() {
                             </DropdownMenu>
                         </TableCell>
                     </TableRow>
-                    <TableRow className="hidden md:table-row">
+                    <TableRow className="hidden md:table-row hover:bg-white/5">
                         <TableCell className="font-medium">{record.id}</TableCell>
                         <TableCell>{record.name}</TableCell>
                         <TableCell>{record.age}</TableCell>
@@ -145,12 +145,12 @@ export function RegisterClient() {
                         <TableCell className="text-right">
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" className="h-8 w-8 p-0">
+                            <Button variant="ghost" className="h-8 w-8 p-0 hover:bg-white/10">
                                 <span className="sr-only">Abrir menú</span>
                                 <MoreHorizontal className="h-4 w-4" />
                             </Button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
+                            <DropdownMenuContent align="end" className="bg-background/80 backdrop-blur-lg border-border/30">
                             <DropdownMenuLabel>Acciones</DropdownMenuLabel>
                             <DropdownMenuItem>
                                 <FileEdit className="mr-2 h-4 w-4" />
