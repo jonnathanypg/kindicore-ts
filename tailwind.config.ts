@@ -16,10 +16,13 @@ export default {
       },
     },
     extend: {
+      backgroundImage: {
+        'mesh-gradient': "radial-gradient(ellipse 80% 80% at 50% -20%,hsl(var(--primary) / 0.15), transparent), radial-gradient(ellipse 80% 80% at 50% 120%,hsl(var(--chart-2) / 0.15), transparent)",
+      },
       fontFamily: {
-        body: ['"PT Sans"', 'sans-serif'],
-        headline: ['"PT Sans"', 'sans-serif'],
-        sans: ['"PT Sans"', 'sans-serif'],
+        sans: ['"Inter"', 'sans-serif'],
+        body: ['"Inter"', 'sans-serif'],
+        headline: ['"Inter"', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
@@ -96,10 +99,16 @@ export default {
             height: '0',
           },
         },
+        'mesh-gradient-animation': {
+          '0%': { 'background-position': '0% 50%' },
+          '50%': { 'background-position': '100% 50%' },
+          '100%': { 'background-position': '0% 50%' },
+        }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'mesh-gradient': 'mesh-gradient-animation 20s ease infinite'
       },
     },
   },
