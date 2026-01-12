@@ -1,3 +1,5 @@
+"use client";
+
 import { Badge } from "@/components/ui/badge"
 import {
   Card,
@@ -15,6 +17,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { recentAdmissions } from "@/lib/data"
+import { useRole } from "@/hooks/use-role";
 
 const statusVariantMap: { [key: string]: "default" | "secondary" | "destructive" | "outline" } = {
     APROBADO: "default",
@@ -25,12 +28,18 @@ const statusVariantMap: { [key: string]: "default" | "secondary" | "destructive"
 };
 
 export function RecentAdmissions() {
+  const { role, center } = useRole();
+
+  const filteredAdmissions = role === 'admin' 
+    ? recentAdmissions.slice(0, 6)
+    : recentAdmissions.filter(admission => admission.center === center).slice(0, 6);
+
   return (
     <Card className="lg:col-span-4">
       <CardHeader>
         <CardTitle>Postulaciones Recientes</CardTitle>
         <CardDescription>
-          Seguimiento del estado de las últimas 6 postulaciones.
+          Seguimiento del estado de las últimas postulaciones {role === 'admin' ? 'generales' : `en ${center}`}.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -38,12 +47,13 @@ export function RecentAdmissions() {
           <TableHeader>
             <TableRow>
               <TableHead>Niño/a</TableHead>
+              {role === 'admin' && <TableHead>Centro</TableHead>}
               <TableHead>Estado</TableHead>
               <TableHead className="text-right">Fecha Postulación</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {recentAdmissions.map((admission) => (
+            {filteredAdmissions.map((admission) => (
               <TableRow key={admission.id}>
                 <TableCell>
                   <div className="font-medium">{admission.childName}</div>
@@ -51,6 +61,7 @@ export function RecentAdmissions() {
                     {admission.id}
                   </div>
                 </TableCell>
+                {role === 'admin' && <TableCell>{admission.center}</TableCell>}
                 <TableCell>
                   <Badge variant={statusVariantMap[admission.status] || 'secondary'}>
                     {admission.status.replace("_", " ")}

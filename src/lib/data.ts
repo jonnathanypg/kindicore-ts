@@ -18,9 +18,6 @@ import {
   Stethoscope,
   Scaling,
   Activity,
-  UserCheck,
-  FileBarChart,
-  Siren
 } from 'lucide-react';
 import { type ChartConfig } from "@/components/ui/chart"
 
@@ -44,12 +41,27 @@ export const aiNavItems = [
     { href: '/analysis', label: 'Análisis IA', icon: BrainCircuit },
 ]
 
-export const statsCards = [
+export const statsCardsAdmin = [
     { title: "Total Niños/as", value: "1,250", change: "+5.2% vs mes anterior", icon: Users },
-    { title: "Asistencia Hoy", value: "92.5%", change: "-1.8% vs ayer", icon: CalendarCheck },
-    { title: "Alertas Críticas", value: "12", change: "+3 nuevas hoy", icon: AlertTriangle },
-    { title: "Postulaciones", value: "78", change: "15 en lista de espera", icon: ClipboardList }
+    { title: "Asistencia General Hoy", value: "92.5%", change: "-1.8% vs ayer", icon: CalendarCheck },
+    { title: "Alertas Críticas (Global)", value: "12", change: "+3 nuevas hoy", icon: AlertTriangle },
+    { title: "Postulaciones Totales", value: "78", change: "15 en lista de espera", icon: ClipboardList }
 ];
+
+export const statsCardsBahia = [
+    { title: "Total Niños/as (Bahía)", value: "620", change: "+3.1% vs mes anterior", icon: Users },
+    { title: "Asistencia Hoy (Bahía)", value: "94.1%", change: "+0.5% vs ayer", icon: CalendarCheck },
+    { title: "Alertas Críticas (Bahía)", value: "4", change: "+1 nueva hoy", icon: AlertTriangle },
+    { title: "Postulaciones (Bahía)", value: "45", change: "8 en lista de espera", icon: ClipboardList }
+];
+
+export const statsCardsGuasmo = [
+    { title: "Total Niños/as (Guasmo)", value: "630", change: "+7.3% vs mes anterior", icon: Users },
+    { title: "Asistencia Hoy (Guasmo)", value: "90.9%", change: "-4.1% vs ayer", icon: CalendarCheck },
+    { title: "Alertas Críticas (Guasmo)", value: "8", change: "+2 nuevas hoy", icon: AlertTriangle },
+    { title: "Postulaciones (Guasmo)", value: "33", change: "7 en lista de espera", icon: ClipboardList }
+];
+
 
 export const recentAdmissions = [
     { id: "ADM-001", childName: "Ana Lucía Pérez", entryDate: "2023-09-01", status: "APROBADO", center: "Centro Bahía" },

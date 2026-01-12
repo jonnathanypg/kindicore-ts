@@ -18,14 +18,21 @@ import {
 } from "@/components/ui/chart"
 import { developmentChartData, developmentChartConfig } from "@/lib/data"
 import { cn } from "@/lib/utils"
+import { useRole } from "@/hooks/use-role"
 
 
 export function DevelopmentChart({ className }: { className?: string }) {
+  const { role, center } = useRole();
+
+  const description = role === 'admin' 
+    ? "Enero - Mayo 2024 (Comparativo entre centros)"
+    : `Enero - Mayo 2024 (${center})`;
+
   return (
     <Card className={cn("lg:col-span-3", className)}>
       <CardHeader>
         <CardTitle>Desarrollo Comparativo</CardTitle>
-        <CardDescription>Enero - Mayo 2024</CardDescription>
+        <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={developmentChartConfig} className="min-h-[200px] w-full">
@@ -41,8 +48,8 @@ export function DevelopmentChart({ className }: { className?: string }) {
              <YAxis />
             <ChartTooltip content={<ChartTooltipContent />} />
             <ChartLegend content={<ChartLegendContent />} />
-            <Bar dataKey="Centro Bahía" fill="var(--color-Centro Bahía)" radius={4} />
-            <Bar dataKey="Centro Guasmo" fill="var(--color-Centro Guasmo)" radius={4} />
+            { (role === 'admin' || center === 'Centro Bahía') && <Bar dataKey="Centro Bahía" fill="var(--color-Centro Bahía)" radius={4} /> }
+            { (role === 'admin' || center === 'Centro Guasmo') && <Bar dataKey="Centro Guasmo" fill="var(--color-Centro Guasmo)" radius={4} /> }
           </BarChart>
         </ChartContainer>
       </CardContent>
