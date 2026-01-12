@@ -15,6 +15,12 @@ import {
   BrainCircuit,
   AlertTriangle,
   ClipboardList,
+  Stethoscope,
+  Scaling,
+  Activity,
+  UserCheck,
+  FileBarChart,
+  Siren
 } from 'lucide-react';
 import { type ChartConfig } from "@/components/ui/chart"
 
@@ -86,11 +92,11 @@ export const childrenRecords = [
 ];
 
 export const attendanceData = [
-  { id: "CI-0123", name: "Ana Lucía Pérez", status: "Presente", time: "08:05 AM" },
-  { id: "CI-0456", name: "Juan José García", status: "Ausente", time: null },
-  { id: "CI-0789", name: "María Emilia Torres", status: "Presente", time: "08:15 AM" },
-  { id: "CI-1213", name: "Sofía Valentina Vera", status: "Presente", time: "07:55 AM" },
-  { id: "CI-1415", name: "Luis Felipe Mendoza", status: "Retraso", time: "08:35 AM" },
+  { id: "CI-0123", name: "Ana Lucía Pérez", status: "Presente", time: "08:05 AM", center: "Centro Bahía" },
+  { id: "CI-0456", name: "Juan José García", status: "Ausente", time: null, center: "Centro Guasmo" },
+  { id: "CI-0789", name: "María Emilia Torres", status: "Presente", time: "08:15 AM", center: "Centro Bahía" },
+  { id: "CI-1213", name: "Sofía Valentina Vera", status: "Presente", time: "07:55 AM", center: "Centro Bahía" },
+  { id: "CI-1415", name: "Luis Felipe Mendoza", status: "Retraso", time: "08:35 AM", center: "Centro Guasmo" },
 ];
 
 export const notifications = [
@@ -98,4 +104,47 @@ export const notifications = [
     { id: 2, title: "Reporte Mensual Generado", description: "El reporte de asistencia de Mayo 2024 está listo para su revisión.", type: "Reporte", time: "Hace 1h", read: false },
     { id: 3, title: "Nueva Postulación", description: "Se ha recibido una nueva postulación para el Centro Bahía.", type: "Info", time: "Hace 3h", read: true },
     { id: 4, title: "Mantenimiento Programado", description: "El sistema estará en mantenimiento el Sábado a las 10 PM.", type: "Aviso", time: "Ayer", read: true },
+];
+
+export const idiiRecords = [
+    { childId: "CI-0123", childName: "Ana Lucía Pérez", date: "2024-05-20", area: "Motricidad", result: "En desarrollo", professional: "Laura Paz" },
+    { childId: "CI-0456", childName: "Juan José García", date: "2024-05-18", area: "Lenguaje", result: "Esperado", professional: "Carlos Vera" },
+    { childId: "CI-0789", childName: "María Emilia Torres", date: "2024-05-22", area: "Socio-Afectivo", result: "Avanzado", professional: "Laura Paz" },
+];
+
+export const healthRecords = [
+    { childId: "CI-0123", childName: "Ana Lucía Pérez", date: "2024-05-15", type: "Control de Peso/Talla", result: "Peso normal para la talla", professional: "Dr. Almeida" },
+    { childId: "CI-0456", childName: "Juan José García", date: "2024-05-12", type: "Vacunación", result: "Esquema completo para la edad", professional: "Lic. Suárez" },
+    { childId: "CI-1011", childName: "Carlos David Romero", date: "2024-05-18", type: "Control de Hemoglobina", result: "Anemia leve (10.5 g/dL)", professional: "Dr. Almeida" },
+];
+
+export const familyInterventions = [
+    { familyId: "FAM-012", familyName: "Pérez", date: "2024-05-10", type: "Visita Domiciliaria", reason: "Seguimiento nutricional", professional: "Luisa Ríos" },
+    { familyId: "FAM-045", familyName: "García", date: "2024-05-12", type: "Taller para padres", reason: "Pautas de crianza positiva", professional: "Sofía Campos" },
+];
+
+export const users = [
+    { id: "USR-001", name: "Admin Master", role: "Administrador Master", center: "Todos" },
+    { id: "USR-002", name: "Laura Paz", role: "Coordinador", center: "Centro Bahía" },
+    { id: "USR-003", name: "Carlos Vera", role: "Coordinador", center: "Centro Guasmo" },
+    { id: "USR-004", name: "Ana Gómez", role: "Docente", center: "Centro Bahía" },
+];
+
+export const reports = [
+    { id: "REP-001", title: "Reporte de Asistencia Mensual - Mayo", type: "Asistencia", icon: CalendarCheck, date: "2024-06-01" },
+    { id: "REP-002", title: "Consolidado de Evaluación IDII - Q1", type: "Desarrollo", icon: Baby, date: "2024-04-05" },
+    { id: "REP-003", title: "Estado Nutricional General", type: "Salud", icon: Stethoscope, date: "2024-05-28" },
+];
+
+export const monitoringKpis = [
+    { title: "Cobertura de Vacunación", value: "95%", icon: Stethoscope, target: "98%", status: "warning" },
+    { title: "Adherencia a Talleres", value: "82%", icon: Users, target: "90%", status: "danger" },
+    { title: "Ejecución Presupuestaria", value: "98%", icon: Scaling, target: "95%", status: "success" },
+    { title: "Rotación de Personal", value: "5%", icon: Activity, target: "< 10%", status: "success" },
+];
+
+export const operationsTasks = [
+    { id: "OP-001", task: "Compra de material didáctico", assignedTo: "Laura Paz", status: "En Progreso", center: "Centro Bahía" },
+    { id: "OP-002", task: "Mantenimiento de área de juegos", assignedTo: "Carlos Vera", status: "Pendiente", center: "Centro Guasmo" },
+    { id: "OP-003", task: "Planificación de menú mensual", assignedTo: "Laura Paz", status: "Completado", center: "Centro Bahía" },
 ];

@@ -1,18 +1,18 @@
+import { SecurityClient } from "@/components/seguridad/security-client";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Wrench } from "lucide-react";
 
 export default function SeguridadPage() {
     return (
-        <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
-            <div className="p-8 border border-dashed rounded-lg bg-card/50">
-                <Wrench className="w-16 h-16 mx-auto text-primary" />
+        <div className="space-y-6">
+            <Card className="bg-card/50">
                 <CardHeader>
-                    <CardTitle className="text-3xl font-bold tracking-tight font-headline">Seguridad</CardTitle>
-                    <CardDescription className="text-lg max-w-md mx-auto mt-2">
-                        Este módulo de seguridad y gestión de perfiles está actualmente en construcción.
+                    <CardTitle className="text-3xl font-bold tracking-tight font-headline">Seguridad y Perfiles</CardTitle>
+                    <CardDescription className="text-lg">
+                        Gestione usuarios, roles y permisos de acceso al sistema.
                     </CardDescription>
                 </CardHeader>
-            </div>
+            </Card>
+            <SecurityClient />
         </div>
     );
 }

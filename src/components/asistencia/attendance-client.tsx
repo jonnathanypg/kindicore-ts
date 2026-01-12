@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "../ui/input";
 import {
   Select,
@@ -32,6 +32,7 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "../ui/label";
 import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
+import { useRole } from "@/hooks/use-role";
 
 type AttendanceStatus = "Presente" | "Ausente" | "Retraso";
 
@@ -48,9 +49,10 @@ const statusIconMap: { [key in AttendanceStatus]: React.ReactNode } = {
 };
 
 export function AttendanceClient() {
+  const { role, center } = useRole();
   const [attendance, setAttendance] = useState(attendanceData);
   const [filter, setFilter] = useState("");
-  const [centerFilter, setCenterFilter] = useState("all");
+  const [centerFilter, setCenterFilter] = useState(role === 'admin' ? "all" : center || "all");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedChild, setSelectedChild] = useState<typeof childrenRecords[0] | null>(null);
   const [currentStatus, setCurrentStatus] = useState<AttendanceStatus>("Presente");
@@ -91,7 +93,8 @@ export function AttendanceClient() {
   
   const filteredChildren = childrenRecords.filter(child =>
     child.name.toLowerCase().includes(filter.toLowerCase()) &&
-    (centerFilter === "all" || child.center === centerFilter)
+    (centerFilter === "all" || child.center === centerFilter) &&
+    (role === 'admin' || child.center === center)
   );
 
   return (
@@ -104,7 +107,7 @@ export function AttendanceClient() {
             onChange={(e) => setFilter(e.target.value)}
             className="max-w-sm"
           />
-          <Select value={centerFilter} onValueChange={setCenterFilter}>
+          <Select value={centerFilter} onValueChange={setCenterFilter} disabled={role !== 'admin'}>
             <SelectTrigger className="w-[180px]">
               <SelectValue placeholder="Filtrar por centro" />
             </SelectTrigger>

@@ -1,18 +1,18 @@
+import { MonitoringClient } from "@/components/monitoreo/monitoring-client";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Wrench } from "lucide-react";
 
 export default function MonitoreoPage() {
     return (
-        <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
-            <div className="p-8 border border-dashed rounded-lg bg-card/50">
-                <Wrench className="w-16 h-16 mx-auto text-primary" />
+        <div className="space-y-6">
+            <Card className="bg-card/50">
                 <CardHeader>
-                    <CardTitle className="text-3xl font-bold tracking-tight font-headline">Monitoreo</CardTitle>
-                    <CardDescription className="text-lg max-w-md mx-auto mt-2">
-                        Este módulo de monitoreo está actualmente en construcción.
+                    <CardTitle className="text-3xl font-bold tracking-tight font-headline">Monitoreo de Centros</CardTitle>
+                    <CardDescription className="text-lg">
+                        Supervise los indicadores clave de rendimiento (KPIs) de los centros en tiempo real.
                     </CardDescription>
                 </CardHeader>
-            </div>
+            </Card>
+            <MonitoringClient />
         </div>
     );
 }

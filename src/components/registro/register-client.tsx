@@ -30,6 +30,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useRole } from "@/hooks/use-role";
 
 const statusVariantMap: { [key: string]: "default" | "outline" } = {
   Activo: "default",
@@ -37,15 +38,17 @@ const statusVariantMap: { [key: string]: "default" | "outline" } = {
 };
 
 export function RegisterClient() {
+  const { role, center } = useRole();
   const [records, setRecords] = useState(childrenRecords);
   const [filter, setFilter] = useState("");
-  const [centerFilter, setCenterFilter] = useState("all");
+  const [centerFilter, setCenterFilter] = useState(role === 'admin' ? "all" : center || "all");
 
   const filteredRecords = records.filter(
     (record) =>
       (record.name.toLowerCase().includes(filter.toLowerCase()) ||
       record.id.toLowerCase().includes(filter.toLowerCase())) &&
-      (centerFilter === "all" || record.center === centerFilter)
+      (centerFilter === "all" || record.center === centerFilter) &&
+      (role === 'admin' || record.center === center)
   );
 
   return (
@@ -59,7 +62,7 @@ export function RegisterClient() {
                 className="max-w-sm"
             />
             <div className="flex items-center gap-2">
-                <Select value={centerFilter} onValueChange={setCenterFilter}>
+                <Select value={centerFilter} onValueChange={setCenterFilter} disabled={role !== 'admin'}>
                     <SelectTrigger className="w-[180px]">
                         <SelectValue placeholder="Filtrar por centro" />
                     </SelectTrigger>

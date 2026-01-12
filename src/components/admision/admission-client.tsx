@@ -23,6 +23,7 @@ import {
 import { MoreHorizontal, UserPlus, Check, X } from "lucide-react";
 import { recentAdmissions } from "@/lib/data";
 import { Input } from "../ui/input";
+import { useRole } from "@/hooks/use-role";
 
 const statusVariantMap: { [key: string]: "default" | "secondary" | "destructive" | "outline" } = {
   APROBADO: "default",
@@ -33,6 +34,7 @@ const statusVariantMap: { [key: string]: "default" | "secondary" | "destructive"
 };
 
 export function AdmissionClient() {
+  const { role, center } = useRole();
   const [admissions, setAdmissions] = useState(recentAdmissions);
   const [filter, setFilter] = useState("");
 
@@ -46,8 +48,9 @@ export function AdmissionClient() {
   
   const filteredAdmissions = admissions.filter(
     (admission) =>
-      admission.childName.toLowerCase().includes(filter.toLowerCase()) ||
-      admission.id.toLowerCase().includes(filter.toLowerCase())
+      (admission.childName.toLowerCase().includes(filter.toLowerCase()) ||
+      admission.id.toLowerCase().includes(filter.toLowerCase())) &&
+      (role === 'admin' || admission.center === center)
   );
 
   return (
