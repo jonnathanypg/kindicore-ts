@@ -46,12 +46,14 @@ export const statsCards = [
 ];
 
 export const recentAdmissions = [
-    { id: "ADM-001", childName: "Ana Lucía Pérez", entryDate: "2023-09-01", status: "APROBADO" },
-    { id: "ADM-002", childName: "Juan José García", entryDate: "2023-09-01", status: "LISTA_ESPERA" },
-    { id: "ADM-003", childName: "María Emilia Torres", entryDate: "2023-08-25", status: "APROBADO" },
-    { id: "ADM-004", childName: "Carlos David Romero", entryDate: "2023-08-20", status: "VALIDANDO" },
-    { id: "ADM-005", childName: "Sofía Valentina Vera", entryDate: "2023-09-02", status: "POSTULADO" },
-    { id: "ADM-006", childName: "Luis Felipe Mendoza", entryDate: "2023-08-15", status: "RECHAZADO" },
+    { id: "ADM-001", childName: "Ana Lucía Pérez", entryDate: "2023-09-01", status: "APROBADO", center: "Centro Bahía" },
+    { id: "ADM-002", childName: "Juan José García", entryDate: "2023-09-01", status: "LISTA_ESPERA", center: "Centro Guasmo" },
+    { id: "ADM-003", childName: "María Emilia Torres", entryDate: "2023-08-25", status: "APROBADO", center: "Centro Bahía" },
+    { id: "ADM-004", childName: "Carlos David Romero", entryDate: "2023-08-20", status: "VALIDANDO", center: "Centro Guasmo" },
+    { id: "ADM-005", childName: "Sofía Valentina Vera", entryDate: "2023-09-02", status: "POSTULADO", center: "Centro Bahía" },
+    { id: "ADM-006", childName: "Luis Felipe Mendoza", entryDate: "2023-08-15", status: "RECHAZADO", center: "Centro Guasmo" },
+    { id: "ADM-007", childName: "Isabella Castro", entryDate: "2023-09-03", status: "VALIDANDO", center: "Centro Bahía" },
+    { id: "ADM-008", childName: "Mateo Ortiz", entryDate: "2023-09-03", status: "POSTULADO", center: "Centro Guasmo" },
 ];
 
 export const developmentChartData = [
@@ -72,3 +74,28 @@ export const developmentChartConfig = {
     color: "hsl(var(--chart-2))",
   },
 } satisfies ChartConfig;
+
+
+export const childrenRecords = [
+  { id: "CI-0123", name: "Ana Lucía Pérez", age: "3 años", center: "Centro Bahía", lastCheck: "2024-05-15", status: "Activo" },
+  { id: "CI-0456", name: "Juan José García", age: "4 años", center: "Centro Guasmo", lastCheck: "2024-05-12", status: "Activo" },
+  { id: "CI-0789", name: "María Emilia Torres", age: "2 años", center: "Centro Bahía", lastCheck: "2024-05-20", status: "Activo" },
+  { id: "CI-1011", name: "Carlos David Romero", age: "3 años", center: "Centro Guasmo", lastCheck: "2024-05-18", status: "Inactivo" },
+  { id: "CI-1213", name: "Sofía Valentina Vera", age: "5 años", center: "Centro Bahía", lastCheck: "2024-05-21", status: "Activo" },
+  { id: "CI-1415", name: "Luis Felipe Mendoza", age: "4 años", center: "Centro Guasmo", lastCheck: "2024-05-10", status: "Activo" },
+];
+
+export const attendanceData = [
+  { id: "CI-0123", name: "Ana Lucía Pérez", status: "Presente", time: "08:05 AM" },
+  { id: "CI-0456", name: "Juan José García", status: "Ausente", time: null },
+  { id: "CI-0789", name: "María Emilia Torres", status: "Presente", time: "08:15 AM" },
+  { id: "CI-1213", name: "Sofía Valentina Vera", status: "Presente", time: "07:55 AM" },
+  { id: "CI-1415", name: "Luis Felipe Mendoza", status: "Retraso", time: "08:35 AM" },
+];
+
+export const notifications = [
+    { id: 1, title: "Alerta de Nutrición", description: "Bajo peso detectado en 3 niños del Centro Guasmo. Requiere intervención.", type: "Alerta", time: "Hace 15m", read: false },
+    { id: 2, title: "Reporte Mensual Generado", description: "El reporte de asistencia de Mayo 2024 está listo para su revisión.", type: "Reporte", time: "Hace 1h", read: false },
+    { id: 3, title: "Nueva Postulación", description: "Se ha recibido una nueva postulación para el Centro Bahía.", type: "Info", time: "Hace 3h", read: true },
+    { id: 4, title: "Mantenimiento Programado", description: "El sistema estará en mantenimiento el Sábado a las 10 PM.", type: "Aviso", time: "Ayer", read: true },
+];
