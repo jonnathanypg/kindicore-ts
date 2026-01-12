@@ -1,8 +1,8 @@
 
 "use client";
 
-import { useState, useCallback } from "react";
-import { useFormState, useFormStatus } from "react-dom";
+import { useState, useCallback, useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { handleIngestion, type IngestionState } from "@/lib/actions";
@@ -26,7 +26,7 @@ function SubmitButton() {
 }
 
 export function IngestionClient() {
-  const [state, formAction] = useFormState(handleIngestion, initialState);
+  const [state, formAction] = useActionState(handleIngestion, initialState);
   const [preview, setPreview] = useState<string | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
