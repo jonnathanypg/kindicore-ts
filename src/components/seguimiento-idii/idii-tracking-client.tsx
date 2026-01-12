@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { idiiRecords, childrenRecords } from "@/lib/data";
@@ -30,10 +29,10 @@ export function IdiiTrackingClient() {
   return (
     <Card>
       <CardContent className="pt-6">
-        <div className="border rounded-md overflow-x-auto">
+        <div className="border rounded-md overflow-hidden">
           <Table>
             <TableHeader>
-              <TableRow>
+              <TableRow className="hidden md:table-row">
                 <TableHead>Niño/a</TableHead>
                 <TableHead>Centro</TableHead>
                 <TableHead>Fecha</TableHead>
@@ -44,18 +43,33 @@ export function IdiiTrackingClient() {
             </TableHeader>
             <TableBody>
               {filteredRecords.map((item) => (
-                <TableRow key={item.childId + item.area}>
-                  <TableCell className="font-medium">{item.childName}</TableCell>
-                  <TableCell>{getCenterForChild(item.childId)}</TableCell>
-                  <TableCell>{item.date}</TableCell>
-                  <TableCell>{item.area}</TableCell>
-                  <TableCell>
-                    <Badge variant={resultVariantMap[item.result] || 'secondary'}>
-                        {item.result}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>{item.professional}</TableCell>
-                </TableRow>
+                <React.Fragment key={item.childId + item.area}>
+                  <TableRow className="md:hidden flex flex-col p-4 space-y-2">
+                    <TableCell className="font-medium text-base">{item.childName}</TableCell>
+                    <TableCell><span className="font-semibold md:hidden mr-2">Centro:</span>{getCenterForChild(item.childId)}</TableCell>
+                    <TableCell><span className="font-semibold md:hidden mr-2">Fecha:</span>{item.date}</TableCell>
+                    <TableCell><span className="font-semibold md:hidden mr-2">Área:</span>{item.area}</TableCell>
+                    <TableCell>
+                      <span className="font-semibold md:hidden mr-2">Resultado:</span>
+                      <Badge variant={resultVariantMap[item.result] || 'secondary'}>
+                          {item.result}
+                      </Badge>
+                    </TableCell>
+                    <TableCell><span className="font-semibold md:hidden mr-2">Profesional:</span>{item.professional}</TableCell>
+                  </TableRow>
+                  <TableRow className="hidden md:table-row">
+                    <TableCell className="font-medium">{item.childName}</TableCell>
+                    <TableCell>{getCenterForChild(item.childId)}</TableCell>
+                    <TableCell>{item.date}</TableCell>
+                    <TableCell>{item.area}</TableCell>
+                    <TableCell>
+                      <Badge variant={resultVariantMap[item.result] || 'secondary'}>
+                          {item.result}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>{item.professional}</TableCell>
+                  </TableRow>
+                </React.Fragment>
               ))}
             </TableBody>
           </Table>

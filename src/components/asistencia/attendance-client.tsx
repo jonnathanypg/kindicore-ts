@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 import {
   Table,
   TableBody,
@@ -105,7 +105,7 @@ export function AttendanceClient() {
             placeholder="Buscar por nombre..."
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
-            className="max-w-full md:max-w-sm"
+            className="w-full md:max-w-sm"
           />
           {role === 'admin' && (
             <Select value={centerFilter} onValueChange={setCenterFilter}>
@@ -120,10 +120,10 @@ export function AttendanceClient() {
             </Select>
           )}
         </div>
-        <div className="border rounded-md overflow-x-auto">
+        <div className="border rounded-md overflow-hidden">
           <Table>
             <TableHeader>
-              <TableRow>
+              <TableRow className="hidden md:table-row">
                 <TableHead>Niño/a</TableHead>
                 <TableHead>Centro</TableHead>
                 <TableHead>Estado de Asistencia</TableHead>
@@ -134,7 +134,32 @@ export function AttendanceClient() {
               {filteredChildren.map((child) => {
                 const status = getChildStatus(child.id);
                 return (
-                  <TableRow key={child.id}>
+                  <React.Fragment key={child.id}>
+                    <TableRow className="md:hidden flex flex-col p-4 space-y-2">
+                        <TableCell>
+                            <div className="font-medium text-base">{child.name}</div>
+                            <div className="text-sm text-muted-foreground">{child.id}</div>
+                        </TableCell>
+                        <TableCell>
+                            <span className="font-semibold md:hidden mr-2">Centro:</span>
+                            {child.center}
+                        </TableCell>
+                        <TableCell>
+                            <span className="font-semibold md:hidden mr-2">Estado:</span>
+                            <Badge variant={status === "No Registrado" ? "outline" : statusVariantMap[status]}>
+                                <div className="flex items-center gap-2">
+                                {status !== "No Registrado" && statusIconMap[status]}
+                                {status}
+                                </div>
+                            </Badge>
+                        </TableCell>
+                        <TableCell className="text-left md:text-right">
+                             <Button variant="outline" size="sm" className="w-full" onClick={() => handleTakeAttendance(child)}>
+                                {status === "No Registrado" ? "Tomar Asistencia" : "Cambiar"}
+                            </Button>
+                        </TableCell>
+                    </TableRow>
+                    <TableRow className="hidden md:table-row">
                     <TableCell>
                       <div className="font-medium">{child.name}</div>
                       <div className="text-sm text-muted-foreground">{child.id}</div>
@@ -154,6 +179,7 @@ export function AttendanceClient() {
                       </Button>
                     </TableCell>
                   </TableRow>
+                  </React.Fragment>
                 );
               })}
             </TableBody>

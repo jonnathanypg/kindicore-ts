@@ -68,10 +68,10 @@ export function AdmissionClient() {
                 Nueva Postulación
             </Button>
         </div>
-        <div className="border rounded-md overflow-x-auto">
+        <div className="border rounded-md overflow-hidden">
             <Table>
             <TableHeader>
-                <TableRow>
+                <TableRow className="hidden md:table-row">
                 <TableHead>Niño/a</TableHead>
                 <TableHead>Centro</TableHead>
                 <TableHead>Fecha Postulación</TableHead>
@@ -81,7 +81,55 @@ export function AdmissionClient() {
             </TableHeader>
             <TableBody>
                 {filteredAdmissions.map((admission) => (
-                <TableRow key={admission.id}>
+                 <React.Fragment key={admission.id}>
+                    <TableRow className="md:hidden flex flex-col p-4 space-y-2">
+                        <TableCell>
+                            <div className="font-medium text-base">{admission.childName}</div>
+                            <div className="text-sm text-muted-foreground">{admission.id}</div>
+                        </TableCell>
+                        <TableCell>
+                            <span className="font-semibold md:hidden mr-2">Centro:</span>
+                            {admission.center}
+                        </TableCell>
+                        <TableCell>
+                             <span className="font-semibold md:hidden mr-2">Fecha:</span>
+                             {admission.entryDate}
+                        </TableCell>
+                         <TableCell>
+                            <span className="font-semibold md:hidden mr-2">Estado:</span>
+                            <Badge variant={statusVariantMap[admission.status] || 'secondary'}>
+                                {admission.status.replace("_", " ")}
+                            </Badge>
+                        </TableCell>
+                        <TableCell className="text-left md:text-right">
+                            <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                <Button variant="outline" className="w-full md:w-auto mt-2">
+                                    <MoreHorizontal className="mr-2 h-4 w-4" />
+                                    Acciones
+                                </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end">
+                                <DropdownMenuLabel>Acciones</DropdownMenuLabel>
+                                <DropdownMenuItem onClick={() => handleStatusChange(admission.id, "APROBADO")}>
+                                    <Check className="mr-2 h-4 w-4" />
+                                    Aprobar
+                                </DropdownMenuItem>
+                                <DropdownMenuItem onClick={() => handleStatusChange(admission.id, "LISTA_ESPERA")}>
+                                    <MoreHorizontal className="mr-2 h-4 w-4" />
+                                    Poner en Lista de Espera
+                                </DropdownMenuItem>
+                                 <DropdownMenuItem onClick={() => handleStatusChange(admission.id, "RECHAZADO")}>
+                                    <X className="mr-2 h-4 w-4 text-destructive" />
+                                    <span className="text-destructive">Rechazar</span>
+                                </DropdownMenuItem>
+                                <DropdownMenuSeparator />
+                                <DropdownMenuItem>Ver Ficha Completa</DropdownMenuItem>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
+                        </TableCell>
+                    </TableRow>
+                    <TableRow className="hidden md:table-row">
                     <TableCell>
                     <div className="font-medium">{admission.childName}</div>
                     <div className="text-sm text-muted-foreground">
@@ -123,6 +171,7 @@ export function AdmissionClient() {
                     </DropdownMenu>
                     </TableCell>
                 </TableRow>
+                </React.Fragment>
                 ))}
             </TableBody>
             </Table>

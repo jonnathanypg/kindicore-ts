@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 import {
   Table,
   TableBody,
@@ -59,7 +59,7 @@ export function RegisterClient() {
                 placeholder="Buscar por nombre o CI..."
                 value={filter}
                 onChange={(e) => setFilter(e.target.value)}
-                className="max-w-full md:max-w-sm"
+                className="w-full md:max-w-sm"
             />
             <div className="flex flex-col sm:flex-row items-center gap-2 w-full md:w-auto">
                 {role === 'admin' && (
@@ -80,10 +80,10 @@ export function RegisterClient() {
                 </Button>
             </div>
         </div>
-        <div className="border rounded-md overflow-x-auto">
+        <div className="border rounded-md overflow-hidden">
             <Table>
             <TableHeader>
-                <TableRow>
+                <TableRow className="hidden md:table-row">
                 <TableHead>Cédula Identidad</TableHead>
                 <TableHead>Nombre Completo</TableHead>
                 <TableHead>Edad</TableHead>
@@ -94,40 +94,79 @@ export function RegisterClient() {
             </TableHeader>
             <TableBody>
                 {filteredRecords.map((record) => (
-                <TableRow key={record.id}>
-                    <TableCell className="font-medium">{record.id}</TableCell>
-                    <TableCell>{record.name}</TableCell>
-                    <TableCell>{record.age}</TableCell>
-                    <TableCell>{record.center}</TableCell>
-                    <TableCell>
-                        <Badge variant={statusVariantMap[record.status]}>
-                            {record.status}
-                        </Badge>
-                    </TableCell>
-                    <TableCell className="text-right">
-                    <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" className="h-8 w-8 p-0">
-                            <span className="sr-only">Abrir menú</span>
-                            <MoreHorizontal className="h-4 w-4" />
-                        </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                        <DropdownMenuLabel>Acciones</DropdownMenuLabel>
-                        <DropdownMenuItem>
-                            <FileEdit className="mr-2 h-4 w-4" />
-                            Editar Ficha
-                        </DropdownMenuItem>
-                        <DropdownMenuItem>Ver Historial</DropdownMenuItem>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem className="text-destructive">
-                             <Trash2 className="mr-2 h-4 w-4" />
-                            Eliminar Registro
-                        </DropdownMenuItem>
-                        </DropdownMenuContent>
-                    </DropdownMenu>
-                    </TableCell>
-                </TableRow>
+                <React.Fragment key={record.id}>
+                    <TableRow className="md:hidden flex flex-col p-4 space-y-2">
+                        <TableCell>
+                            <div className="font-medium text-base">{record.name}</div>
+                            <div className="text-sm text-muted-foreground">{record.id}</div>
+                        </TableCell>
+                        <TableCell><span className="font-semibold md:hidden mr-2">Edad:</span>{record.age}</TableCell>
+                        <TableCell><span className="font-semibold md:hidden mr-2">Centro:</span>{record.center}</TableCell>
+                        <TableCell>
+                            <span className="font-semibold md:hidden mr-2">Estado:</span>
+                            <Badge variant={statusVariantMap[record.status]}>
+                                {record.status}
+                            </Badge>
+                        </TableCell>
+                        <TableCell className="text-left md:text-right">
+                             <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                <Button variant="outline" className="w-full md:w-auto mt-2">
+                                    <MoreHorizontal className="mr-2 h-4 w-4" />
+                                    Acciones
+                                </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end">
+                                <DropdownMenuLabel>Acciones</DropdownMenuLabel>
+                                <DropdownMenuItem>
+                                    <FileEdit className="mr-2 h-4 w-4" />
+                                    Editar Ficha
+                                </DropdownMenuItem>
+                                <DropdownMenuItem>Ver Historial</DropdownMenuItem>
+                                <DropdownMenuSeparator />
+                                <DropdownMenuItem className="text-destructive">
+                                    <Trash2 className="mr-2 h-4 w-4" />
+                                    Eliminar Registro
+                                </DropdownMenuItem>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
+                        </TableCell>
+                    </TableRow>
+                    <TableRow className="hidden md:table-row">
+                        <TableCell className="font-medium">{record.id}</TableCell>
+                        <TableCell>{record.name}</TableCell>
+                        <TableCell>{record.age}</TableCell>
+                        <TableCell>{record.center}</TableCell>
+                        <TableCell>
+                            <Badge variant={statusVariantMap[record.status]}>
+                                {record.status}
+                            </Badge>
+                        </TableCell>
+                        <TableCell className="text-right">
+                        <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" className="h-8 w-8 p-0">
+                                <span className="sr-only">Abrir menú</span>
+                                <MoreHorizontal className="h-4 w-4" />
+                            </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                            <DropdownMenuLabel>Acciones</DropdownMenuLabel>
+                            <DropdownMenuItem>
+                                <FileEdit className="mr-2 h-4 w-4" />
+                                Editar Ficha
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>Ver Historial</DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem className="text-destructive">
+                                <Trash2 className="mr-2 h-4 w-4" />
+                                Eliminar Registro
+                            </DropdownMenuItem>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                        </TableCell>
+                    </TableRow>
+                </React.Fragment>
                 ))}
             </TableBody>
             </Table>

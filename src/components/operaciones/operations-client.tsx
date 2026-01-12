@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { operationsTasks } from "@/lib/data";
@@ -24,10 +23,10 @@ export function OperationsClient() {
   return (
     <Card>
       <CardContent className="pt-6">
-        <div className="border rounded-md overflow-x-auto">
+        <div className="border rounded-md overflow-hidden">
           <Table>
             <TableHeader>
-              <TableRow>
+              <TableRow className="hidden md:table-row">
                 <TableHead>ID</TableHead>
                 <TableHead>Tarea</TableHead>
                 <TableHead>Centro</TableHead>
@@ -37,17 +36,31 @@ export function OperationsClient() {
             </TableHeader>
             <TableBody>
               {filteredTasks.map((item) => (
-                <TableRow key={item.id}>
-                  <TableCell className="font-mono text-xs">{item.id}</TableCell>
-                  <TableCell className="font-medium">{item.task}</TableCell>
-                  <TableCell>{item.center}</TableCell>
-                  <TableCell>{item.assignedTo}</TableCell>
-                  <TableCell>
-                    <Badge variant={statusVariantMap[item.status] || 'secondary'}>
-                        {item.status}
-                    </Badge>
-                  </TableCell>
-                </TableRow>
+                <React.Fragment key={item.id}>
+                    <TableRow className="md:hidden flex flex-col p-4 space-y-2">
+                        <TableCell className="font-mono text-xs"><span className="font-semibold text-sm md:hidden mr-2">ID:</span>{item.id}</TableCell>
+                        <TableCell className="font-medium text-base">{item.task}</TableCell>
+                        <TableCell><span className="font-semibold md:hidden mr-2">Centro:</span>{item.center}</TableCell>
+                        <TableCell><span className="font-semibold md:hidden mr-2">Asignado a:</span>{item.assignedTo}</TableCell>
+                        <TableCell>
+                            <span className="font-semibold md:hidden mr-2">Estado:</span>
+                            <Badge variant={statusVariantMap[item.status] || 'secondary'}>
+                                {item.status}
+                            </Badge>
+                        </TableCell>
+                    </TableRow>
+                    <TableRow className="hidden md:table-row">
+                        <TableCell className="font-mono text-xs">{item.id}</TableCell>
+                        <TableCell className="font-medium">{item.task}</TableCell>
+                        <TableCell>{item.center}</TableCell>
+                        <TableCell>{item.assignedTo}</TableCell>
+                        <TableCell>
+                            <Badge variant={statusVariantMap[item.status] || 'secondary'}>
+                                {item.status}
+                            </Badge>
+                        </TableCell>
+                    </TableRow>
+                </React.Fragment>
               ))}
             </TableBody>
           </Table>

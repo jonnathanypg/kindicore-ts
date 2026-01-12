@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/table"
 import { recentAdmissions } from "@/lib/data"
 import { useRole } from "@/hooks/use-role";
+import React from "react";
 
 const statusVariantMap: { [key: string]: "default" | "secondary" | "destructive" | "outline" } = {
     APROBADO: "default",
@@ -43,35 +44,43 @@ export function RecentAdmissions() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-      <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Niño/a</TableHead>
-              {role === 'admin' && <TableHead>Centro</TableHead>}
-              <TableHead>Estado</TableHead>
-              <TableHead className="text-right">Fecha Postulación</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {filteredAdmissions.map((admission) => (
-              <TableRow key={admission.id}>
-                <TableCell>
-                  <div className="font-medium">{admission.childName}</div>
-                  <div className="hidden text-sm text-muted-foreground md:inline">
-                    {admission.id}
-                  </div>
-                </TableCell>
-                {role === 'admin' && <TableCell>{admission.center}</TableCell>}
-                <TableCell>
-                  <Badge variant={statusVariantMap[admission.status] || 'secondary'}>
-                    {admission.status.replace("_", " ")}
-                  </Badge>
-                </TableCell>
-                <TableCell className="text-right">{admission.entryDate}</TableCell>
+      <div className="overflow-x-auto">
+        <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Niño/a</TableHead>
+                {role === 'admin' && <TableHead className="hidden sm:table-cell">Centro</TableHead>}
+                <TableHead className="hidden sm:table-cell">Estado</TableHead>
+                <TableHead className="text-right">Fecha</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {filteredAdmissions.map((admission) => (
+                <TableRow key={admission.id}>
+                  <TableCell>
+                    <div className="font-medium">{admission.childName}</div>
+                    <div className="text-sm text-muted-foreground sm:hidden">
+                        {admission.center} - {' '}
+                        <Badge variant={statusVariantMap[admission.status] || 'secondary'} className="text-xs">
+                          {admission.status.replace("_", " ")}
+                        </Badge>
+                    </div>
+                    <div className="hidden text-sm text-muted-foreground md:inline">
+                      {admission.id}
+                    </div>
+                  </TableCell>
+                  {role === 'admin' && <TableCell className="hidden sm:table-cell">{admission.center}</TableCell>}
+                  <TableCell className="hidden sm:table-cell">
+                    <Badge variant={statusVariantMap[admission.status] || 'secondary'}>
+                      {admission.status.replace("_", " ")}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="text-right">{admission.entryDate}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       </CardContent>
     </Card>
   )

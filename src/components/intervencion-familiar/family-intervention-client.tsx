@@ -1,7 +1,6 @@
-
 "use client"
 
-import { useState } from "react";
+import React, { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { familyInterventions, childrenRecords } from "@/lib/data";
@@ -28,10 +27,10 @@ export function FamilyInterventionClient() {
         <div className="flex justify-end mb-4">
             <Button><PlusCircle className="mr-2"/> Nueva Intervención</Button>
         </div>
-        <div className="border rounded-md overflow-x-auto">
+        <div className="border rounded-md overflow-hidden">
           <Table>
             <TableHeader>
-              <TableRow>
+              <TableRow className="hidden md:table-row">
                 <TableHead>Familia</TableHead>
                 <TableHead>Centro</TableHead>
                 <TableHead>Fecha</TableHead>
@@ -42,14 +41,24 @@ export function FamilyInterventionClient() {
             </TableHeader>
             <TableBody>
               {filteredInterventions.map((item) => (
-                <TableRow key={item.familyId}>
-                  <TableCell className="font-medium">{item.familyName}</TableCell>
-                  <TableCell>{getCenterForFamily(item.familyName)}</TableCell>
-                  <TableCell>{item.date}</TableCell>
-                  <TableCell>{item.type}</TableCell>
-                  <TableCell>{item.reason}</TableCell>
-                  <TableCell>{item.professional}</TableCell>
-                </TableRow>
+                <React.Fragment key={item.familyId}>
+                  <TableRow className="md:hidden flex flex-col p-4 space-y-2">
+                    <TableCell className="font-medium text-base">{item.familyName}</TableCell>
+                    <TableCell><span className="font-semibold md:hidden mr-2">Centro:</span>{getCenterForFamily(item.familyName)}</TableCell>
+                    <TableCell><span className="font-semibold md:hidden mr-2">Fecha:</span>{item.date}</TableCell>
+                    <TableCell><span className="font-semibold md:hidden mr-2">Tipo:</span>{item.type}</TableCell>
+                    <TableCell><span className="font-semibold md:hidden mr-2">Motivo:</span>{item.reason}</TableCell>
+                    <TableCell><span className="font-semibold md:hidden mr-2">Profesional:</span>{item.professional}</TableCell>
+                  </TableRow>
+                  <TableRow className="hidden md:table-row">
+                    <TableCell className="font-medium">{item.familyName}</TableCell>
+                    <TableCell>{getCenterForFamily(item.familyName)}</TableCell>
+                    <TableCell>{item.date}</TableCell>
+                    <TableCell>{item.type}</TableCell>
+                    <TableCell>{item.reason}</TableCell>
+                    <TableCell>{item.professional}</TableCell>
+                  </TableRow>
+                </React.Fragment>
               ))}
             </TableBody>
           </Table>

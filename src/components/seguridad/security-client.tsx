@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { users } from "@/lib/data";
@@ -30,10 +29,10 @@ export function SecurityClient() {
         <div className="flex justify-end mb-4">
             <Button><UserPlus className="mr-2"/> Nuevo Usuario</Button>
         </div>
-        <div className="border rounded-md overflow-x-auto">
+        <div className="border rounded-md overflow-hidden">
           <Table>
             <TableHeader>
-              <TableRow>
+              <TableRow className="hidden md:table-row">
                 <TableHead>Nombre</TableHead>
                 <TableHead>ID de Usuario</TableHead>
                 <TableHead>Rol</TableHead>
@@ -43,29 +42,57 @@ export function SecurityClient() {
             </TableHeader>
             <TableBody>
               {users.map((user) => (
-                <TableRow key={user.id}>
-                  <TableCell className="font-medium">{user.name}</TableCell>
-                  <TableCell>{user.id}</TableCell>
-                  <TableCell>
-                    <Badge variant={user.role === 'Administrador Master' ? 'default' : 'secondary'}>{user.role}</Badge>
-                  </TableCell>
-                  <TableCell>{user.center}</TableCell>
-                  <TableCell className="text-right">
-                    <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" className="h-8 w-8 p-0">
-                            <span className="sr-only">Abrir menú</span>
-                            <MoreHorizontal className="h-4 w-4" />
-                        </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                            <DropdownMenuLabel>Acciones</DropdownMenuLabel>
-                            <DropdownMenuItem>Editar Usuario</DropdownMenuItem>
-                            <DropdownMenuItem>Reasignar Centro</DropdownMenuItem>
-                        </DropdownMenuContent>
-                    </DropdownMenu>
-                  </TableCell>
-                </TableRow>
+                <React.Fragment key={user.id}>
+                    <TableRow className="md:hidden flex flex-col p-4 space-y-2">
+                        <TableCell>
+                            <div className="font-medium text-base">{user.name}</div>
+                            <div className="text-sm text-muted-foreground">{user.id}</div>
+                        </TableCell>
+                        <TableCell>
+                            <span className="font-semibold md:hidden mr-2">Rol:</span>
+                            <Badge variant={user.role === 'Administrador Master' ? 'default' : 'secondary'}>{user.role}</Badge>
+                        </TableCell>
+                        <TableCell><span className="font-semibold md:hidden mr-2">Centro:</span>{user.center}</TableCell>
+                        <TableCell className="text-left md:text-right">
+                             <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                <Button variant="outline" className="w-full md:w-auto mt-2">
+                                    <MoreHorizontal className="mr-2 h-4 w-4" />
+                                    Acciones
+                                </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end">
+                                    <DropdownMenuLabel>Acciones</DropdownMenuLabel>
+                                    <DropdownMenuItem>Editar Usuario</DropdownMenuItem>
+                                    <DropdownMenuItem>Reasignar Centro</DropdownMenuItem>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
+                        </TableCell>
+                    </TableRow>
+                    <TableRow className="hidden md:table-row">
+                        <TableCell className="font-medium">{user.name}</TableCell>
+                        <TableCell>{user.id}</TableCell>
+                        <TableCell>
+                            <Badge variant={user.role === 'Administrador Master' ? 'default' : 'secondary'}>{user.role}</Badge>
+                        </TableCell>
+                        <TableCell>{user.center}</TableCell>
+                        <TableCell className="text-right">
+                            <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                <Button variant="ghost" className="h-8 w-8 p-0">
+                                    <span className="sr-only">Abrir menú</span>
+                                    <MoreHorizontal className="h-4 w-4" />
+                                </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end">
+                                    <DropdownMenuLabel>Acciones</DropdownMenuLabel>
+                                    <DropdownMenuItem>Editar Usuario</DropdownMenuItem>
+                                    <DropdownMenuItem>Reasignar Centro</DropdownMenuItem>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
+                        </TableCell>
+                    </TableRow>
+                </React.Fragment>
               ))}
             </TableBody>
           </Table>

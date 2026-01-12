@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { healthRecords, childrenRecords } from "@/lib/data";
@@ -24,10 +23,10 @@ export function HealthClient() {
   return (
     <Card>
       <CardContent className="pt-6">
-        <div className="border rounded-md overflow-x-auto">
+        <div className="border rounded-md overflow-hidden">
           <Table>
             <TableHeader>
-              <TableRow>
+              <TableRow className="hidden md:table-row">
                 <TableHead>Niño/a</TableHead>
                 <TableHead>Centro</TableHead>
                 <TableHead>Fecha</TableHead>
@@ -38,14 +37,24 @@ export function HealthClient() {
             </TableHeader>
             <TableBody>
               {filteredRecords.map((item) => (
-                <TableRow key={item.childId + item.date}>
-                  <TableCell className="font-medium">{item.childName}</TableCell>
-                  <TableCell>{getCenterForChild(item.childId)}</TableCell>
-                  <TableCell>{item.date}</TableCell>
-                  <TableCell>{item.type}</TableCell>
-                  <TableCell>{item.result}</TableCell>
-                  <TableCell>{item.professional}</TableCell>
-                </TableRow>
+                <React.Fragment key={item.childId + item.date}>
+                  <TableRow className="md:hidden flex flex-col p-4 space-y-2">
+                    <TableCell className="font-medium text-base">{item.childName}</TableCell>
+                    <TableCell><span className="font-semibold md:hidden mr-2">Centro:</span>{getCenterForChild(item.childId)}</TableCell>
+                    <TableCell><span className="font-semibold md:hidden mr-2">Fecha:</span>{item.date}</TableCell>
+                    <TableCell><span className="font-semibold md:hidden mr-2">Tipo:</span>{item.type}</TableCell>
+                    <TableCell><span className="font-semibold md:hidden mr-2">Resultado:</span>{item.result}</TableCell>
+                    <TableCell><span className="font-semibold md:hidden mr-2">Profesional:</span>{item.professional}</TableCell>
+                  </TableRow>
+                  <TableRow className="hidden md:table-row">
+                    <TableCell className="font-medium">{item.childName}</TableCell>
+                    <TableCell>{getCenterForChild(item.childId)}</TableCell>
+                    <TableCell>{item.date}</TableCell>
+                    <TableCell>{item.type}</TableCell>
+                    <TableCell>{item.result}</TableCell>
+                    <TableCell>{item.professional}</TableCell>
+                  </TableRow>
+                </React.Fragment>
               ))}
             </TableBody>
           </Table>
