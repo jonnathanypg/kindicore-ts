@@ -56,19 +56,19 @@ export function AdmissionClient() {
   return (
     <Card>
       <CardContent className="pt-6">
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex flex-col md:flex-row items-center justify-between mb-4 gap-4">
             <Input 
                 placeholder="Buscar por nombre o ID..."
                 value={filter}
                 onChange={(e) => setFilter(e.target.value)}
-                className="max-w-sm"
+                className="max-w-full md:max-w-sm"
             />
-            <Button>
+            <Button className="w-full md:w-auto">
                 <UserPlus className="mr-2" />
                 Nueva Postulación
             </Button>
         </div>
-        <div className="border rounded-md">
+        <div className="border rounded-md overflow-x-auto">
             <Table>
             <TableHeader>
                 <TableRow>

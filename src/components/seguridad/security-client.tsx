@@ -30,7 +30,7 @@ export function SecurityClient() {
         <div className="flex justify-end mb-4">
             <Button><UserPlus className="mr-2"/> Nuevo Usuario</Button>
         </div>
-        <div className="border rounded-md">
+        <div className="border rounded-md overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>

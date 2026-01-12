@@ -54,7 +54,7 @@ export default function DashboardPage() {
 
             <StatsCards />
 
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-7">
+            <div className="grid gap-8 grid-cols-1 lg:grid-cols-7">
                 <RecentAdmissions />
                 <DevelopmentChart />
             </div>

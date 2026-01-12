@@ -54,31 +54,33 @@ export function RegisterClient() {
   return (
     <Card>
       <CardContent className="pt-6">
-        <div className="flex items-center justify-between mb-4 gap-4">
+        <div className="flex flex-col md:flex-row items-center justify-between mb-4 gap-4">
             <Input 
                 placeholder="Buscar por nombre o CI..."
                 value={filter}
                 onChange={(e) => setFilter(e.target.value)}
-                className="max-w-sm"
+                className="max-w-full md:max-w-sm"
             />
-            <div className="flex items-center gap-2">
-                <Select value={centerFilter} onValueChange={setCenterFilter} disabled={role !== 'admin'}>
-                    <SelectTrigger className="w-[180px]">
-                        <SelectValue placeholder="Filtrar por centro" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="all">Todos los Centros</SelectItem>
-                        <SelectItem value="Centro Bahía">Centro Bahía</SelectItem>
-                        <SelectItem value="Centro Guasmo">Centro Guasmo</SelectItem>
-                    </SelectContent>
-                </Select>
-                <Button>
+            <div className="flex flex-col sm:flex-row items-center gap-2 w-full md:w-auto">
+                {role === 'admin' && (
+                    <Select value={centerFilter} onValueChange={setCenterFilter} >
+                        <SelectTrigger className="w-full sm:w-[180px]">
+                            <SelectValue placeholder="Filtrar por centro" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="all">Todos los Centros</SelectItem>
+                            <SelectItem value="Centro Bahía">Centro Bahía</SelectItem>
+                            <SelectItem value="Centro Guasmo">Centro Guasmo</SelectItem>
+                        </SelectContent>
+                    </Select>
+                )}
+                <Button className="w-full sm:w-auto">
                     <UserPlus className="mr-2" />
                     Registrar Niño/a
                 </Button>
             </div>
         </div>
-        <div className="border rounded-md">
+        <div className="border rounded-md overflow-x-auto">
             <Table>
             <TableHeader>
                 <TableRow>

@@ -28,7 +28,7 @@ export function FamilyInterventionClient() {
         <div className="flex justify-end mb-4">
             <Button><PlusCircle className="mr-2"/> Nueva Intervención</Button>
         </div>
-        <div className="border rounded-md">
+        <div className="border rounded-md overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>

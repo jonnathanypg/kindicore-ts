@@ -73,7 +73,7 @@ export function IngestionClient() {
   }
 
   return (
-    <div className="grid gap-8 md:grid-cols-2">
+    <div className="grid gap-8 md:grid-cols-1 lg:grid-cols-2">
       <form action={formAction}>
         <Card className="flex flex-col h-full">
           <CardHeader>
@@ -180,5 +180,3 @@ export function IngestionClient() {
     </div>
   );
 }
-
-    

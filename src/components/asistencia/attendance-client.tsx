@@ -100,25 +100,27 @@ export function AttendanceClient() {
   return (
     <Card>
       <CardContent className="pt-6">
-        <div className="flex items-center justify-between mb-4 gap-4">
+        <div className="flex flex-col md:flex-row items-center justify-between mb-4 gap-4">
           <Input 
             placeholder="Buscar por nombre..."
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
-            className="max-w-sm"
+            className="max-w-full md:max-w-sm"
           />
-          <Select value={centerFilter} onValueChange={setCenterFilter} disabled={role !== 'admin'}>
-            <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Filtrar por centro" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">Todos los Centros</SelectItem>
-              <SelectItem value="Centro Bahía">Centro Bahía</SelectItem>
-              <SelectItem value="Centro Guasmo">Centro Guasmo</SelectItem>
-            </SelectContent>
-          </Select>
+          {role === 'admin' && (
+            <Select value={centerFilter} onValueChange={setCenterFilter}>
+              <SelectTrigger className="w-full md:w-[180px]">
+                <SelectValue placeholder="Filtrar por centro" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Todos los Centros</SelectItem>
+                <SelectItem value="Centro Bahía">Centro Bahía</SelectItem>
+                <SelectItem value="Centro Guasmo">Centro Guasmo</SelectItem>
+              </SelectContent>
+            </Select>
+          )}
         </div>
-        <div className="border rounded-md">
+        <div className="border rounded-md overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
@@ -148,7 +150,7 @@ export function AttendanceClient() {
                     </TableCell>
                     <TableCell className="text-right">
                       <Button variant="outline" size="sm" onClick={() => handleTakeAttendance(child)}>
-                        {status === "No Registrado" ? "Tomar Asistencia" : "Cambiar Asistencia"}
+                        {status === "No Registrado" ? "Tomar Asistencia" : "Cambiar"}
                       </Button>
                     </TableCell>
                   </TableRow>
