@@ -20,17 +20,17 @@ import { type ChartConfig } from "@/components/ui/chart"
 
 export const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/#', label: 'Registro', icon: UserPlus },
-  { href: '/#', label: 'Admisión', icon: ClipboardCheck },
-  { href: '/#', label: 'Asistencia', icon: CalendarCheck },
-  { href: '/#', label: 'Seguimiento IDII', icon: Baby },
-  { href: '/#', label: 'Salud y Nutrición', icon: HeartPulse },
-  { href: '/#', label: 'Intervención Familiar', icon: Users },
-  { href: '/#', label: 'Operaciones', icon: Settings },
-  { href: '/#', label: 'Monitoreo', icon: AreaChart },
-  { href: '/#', label: 'Reportes', icon: FileText },
-  { href: '/#', label: 'Seguridad', icon: Shield },
-  { href: '/#', label: 'Notificaciones', icon: Bell },
+  { href: '/registro', label: 'Registro', icon: UserPlus },
+  { href: '/admision', label: 'Admisión', icon: ClipboardCheck },
+  { href: '/asistencia', label: 'Asistencia', icon: CalendarCheck },
+  { href: '/seguimiento-idii', label: 'Seguimiento IDII', icon: Baby },
+  { href: '/salud-nutricion', label: 'Salud y Nutrición', icon: HeartPulse },
+  { href: '/intervencion-familiar', label: 'Intervención Familiar', icon: Users },
+  { href: '/operaciones', label: 'Operaciones', icon: Settings },
+  { href: '/monitoreo', label: 'Monitoreo', icon: AreaChart },
+  { href: '/reportes', label: 'Reportes', icon: FileText },
+  { href: '/seguridad', label: 'Seguridad', icon: Shield },
+  { href: '/notificaciones', label: 'Notificaciones', icon: Bell },
 ];
 
 export const aiNavItems = [
