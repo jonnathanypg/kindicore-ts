@@ -12,7 +12,7 @@ import { useRole } from "@/hooks/use-role";
 import { User, Shield } from 'lucide-react';
 
 export function RoleSwitcher() {
-  const { role, setRole, setCenter } = useRole();
+  const { role, center, setRole, setCenter } = useRole();
 
   const handleRoleChange = (value: string) => {
     if (value === 'admin') {
