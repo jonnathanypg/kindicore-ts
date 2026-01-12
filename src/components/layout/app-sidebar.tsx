@@ -9,7 +9,9 @@ import {
   SidebarFooter,
   SidebarSeparator,
   SidebarGroupLabel,
+  useSidebar,
 } from '@/components/ui/sidebar';
+import { SheetTitle } from '@/components/ui/sheet';
 import { usePathname } from 'next/navigation';
 import { navItems, aiNavItems } from '@/lib/data';
 import Link from 'next/link';
@@ -17,6 +19,7 @@ import { KindiCoreAILogo } from '../icons';
 
 export function AppSidebar() {
   const pathname = usePathname();
+  const { setOpenMobile } = useSidebar();
 
   return (
     <>
@@ -30,7 +33,7 @@ export function AppSidebar() {
         <SidebarMenu>
           <SidebarGroupLabel>Menú Principal</SidebarGroupLabel>
           {navItems.map((item) => (
-            <SidebarMenuItem key={item.label}>
+            <SidebarMenuItem key={item.label} onClick={() => setOpenMobile(false)}>
               <Link href={item.href}>
                 <SidebarMenuButton
                   isActive={pathname === item.href}
@@ -45,7 +48,7 @@ export function AppSidebar() {
           <SidebarSeparator />
            <SidebarGroupLabel>Herramientas IA</SidebarGroupLabel>
           {aiNavItems.map((item) => (
-            <SidebarMenuItem key={item.label}>
+            <SidebarMenuItem key={item.label} onClick={() => setOpenMobile(false)}>
               <Link href={item.href}>
                 <SidebarMenuButton
                   isActive={pathname === item.href}
