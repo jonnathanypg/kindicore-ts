@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { handleAnalysisQuery, type AnalysisState } from "@/lib/actions";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 import { Terminal, Bot, BarChart2 } from "lucide-react";
+import { DevelopmentChart } from "../dashboard/development-chart";
 
 const initialState: AnalysisState = {
   message: null,
@@ -32,7 +33,7 @@ export function AnalysisClient() {
           <CardHeader>
             <CardTitle>Nueva Consulta</CardTitle>
             <CardDescription>
-              Escriba su pregunta en el siguiente campo. Por ejemplo: &quot;¿Qué porcentaje de niños cumple con el hito de lenguaje de 24 meses?&quot;
+              Escriba su pregunta en el siguiente campo. Por ejemplo: &quot;¿Puedes mostrarme un desarrollo comparativo del desempeño de los centros?&quot;
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -75,13 +76,14 @@ export function AnalysisClient() {
                     </AlertDescription>
                 </Alert>
 
-                {state.visualization && (
+                {state.visualization === 'bar_chart' && (
                     <Alert variant="secondary">
                         <BarChart2 className="h-4 w-4" />
                         <AlertTitle>Visualización</AlertTitle>
                         <AlertDescription>
-                            {state.visualization}
-                            {/* In a real scenario, this would render a chart component */}
+                           <div className="h-[250px] w-full mt-4">
+                             <DevelopmentChart />
+                           </div>
                         </AlertDescription>
                     </Alert>
                 )}

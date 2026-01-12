@@ -17,11 +17,12 @@ import {
   ChartLegendContent,
 } from "@/components/ui/chart"
 import { developmentChartData, developmentChartConfig } from "@/lib/data"
+import { cn } from "@/lib/utils"
 
 
-export function DevelopmentChart() {
+export function DevelopmentChart({ className }: { className?: string }) {
   return (
-    <Card className="lg:col-span-3">
+    <Card className={cn("lg:col-span-3", className)}>
       <CardHeader>
         <CardTitle>Desarrollo Comparativo</CardTitle>
         <CardDescription>Enero - Mayo 2024</CardDescription>

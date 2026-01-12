@@ -15,6 +15,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import { developmentChartData } from '@/lib/data';
 
 const AiPoweredDataAnalysisInputSchema = z.object({
   question: z
@@ -33,7 +34,7 @@ const AiPoweredDataAnalysisOutputSchema = z.object({
   visualization: z
     .string()
     .optional()
-    .describe('A visualization of the data, if applicable.'),
+    .describe('A visualization of the data, if applicable. This could be a chart type or a descriptive string.'),
 });
 
 export type AiPoweredDataAnalysisOutput = z.infer<
@@ -46,50 +47,68 @@ export async function aiPoweredDataAnalysis(
   return aiPoweredDataAnalysisFlow(input);
 }
 
+// Mock database query tool
+const dataQueryTool = ai.defineTool({
+    name: 'childDevelopmentDataQuery',
+    description: 'Queries the child development and nutrition database. Use this to answer questions about statistics, trends, and comparisons between centers.',
+    inputSchema: z.object({
+        query: z.string().describe("A keyword-based query. Use terms like 'comparative development', 'nutrition status', or 'attendance trends'.")
+    }),
+    outputSchema: z.string(),
+}, async ({ query }) => {
+    // This is a mock implementation. In a real scenario, this would query a database.
+    if (query.includes('comparative development')) {
+        return JSON.stringify(developmentChartData);
+    }
+    return JSON.stringify({ error: "No data found for this query." });
+});
+
+
+const prompt = ai.definePrompt({
+    name: 'aiPoweredDataAnalysisPrompt',
+    system: `You are an expert data analyst for KindiCoreAI, a child development center management system. Your task is to answer questions from staff about child development, nutrition, and operational data.
+    1. Use the 'childDevelopmentDataQuery' tool to get data.
+    2. Analyze the data provided by the tool.
+    3. Formulate a concise, insightful answer in Spanish.
+    4. If the data is suitable for a bar chart (e.g., comparisons across categories), set the 'visualization' output field to 'bar_chart'. Otherwise, leave it empty.
+    `,
+    tools: [dataQueryTool],
+    input: { schema: AiPoweredDataAnalysisInputSchema },
+    output: { schema: AiPoweredDataAnalysisOutputSchema },
+});
+
+
 const aiPoweredDataAnalysisFlow = ai.defineFlow(
   {
     name: 'aiPoweredDataAnalysisFlow',
     inputSchema: AiPoweredDataAnalysisInputSchema,
     outputSchema: AiPoweredDataAnalysisOutputSchema,
   },
-  async input => {
-    const analyst = ai.defineTool({
-      name: 'langChainSqlTool',
-      description: 'Answers complex analytical questions about child development and nutrition using SQL.',
-      inputSchema: z.object({
-        query: z
-          .string()
-          .describe(
-            'The SQL query to execute against the database to answer the question.'
-          ),
-      }),
-      outputSchema: z.string(),
-    }, async (input) => {
-      // TODO: Implement the LangChain SQL Tool integration here.
-      // This is a placeholder. Replace with actual implementation.
-      console.log("TODO: Implement the LangChain SQL Tool integration here.")
-      return `SQL query executed: ${input.query}. Results: [Placeholder results]`;
+  async (input) => {
+    const llmResponse = await ai.generate({
+        prompt: prompt,
+        input: input,
+        history: [
+            { role: 'user', content: [{ text: input.question }] },
+        ],
     });
 
-    const prompt = ai.definePrompt({
-      name: 'aiPoweredDataAnalysisPrompt',
-      tools: [analyst],
-      prompt: `You are an AI data analyst for a child development center.
-        The user will ask a question about the data in the system. Use the langChainSqlTool to answer the question.
+    const output = llmResponse.output();
 
-        Question: {{{question}}}
-
-        Answer: `,
-    });
-
-    const {text} = await ai.generate({
-      prompt: prompt,
-      input,
-    });
+    if (!output) {
+        return {
+            answer: 'No se pudo generar una respuesta. Por favor, intente de nuevo.',
+        };
+    }
     
+    // If the model just returns text without structured output (e.g., error), use it as the answer.
+    if (typeof output === 'string') {
+        return { answer: output };
+    }
+
     return {
-      answer: text ?? 'No answer could be generated.',
-      visualization: 'TODO: Generate visualization if applicable.', // TODO: Implement visualization generation.
+        answer: output.answer,
+        visualization: output.visualization,
     };
   }
 );
