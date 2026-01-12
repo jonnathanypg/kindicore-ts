@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -5,6 +6,8 @@ import { StatsCards } from "@/components/dashboard/stats-cards";
 import { RecentAdmissions } from "@/components/dashboard/recent-admissions";
 import { DevelopmentChart } from "@/components/dashboard/development-chart";
 import { useRole } from "@/hooks/use-role";
+import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
+import { Download } from "lucide-react";
 
 export default function DashboardPage() {
     const { role, center } = useRole();
@@ -25,7 +28,7 @@ export default function DashboardPage() {
 
     return (
         <div className="flex flex-col gap-8">
-            <div className="flex items-center justify-between">
+            <div className="flex items-start justify-between">
                 <div>
                     <h1 className="text-3xl font-bold tracking-tight font-headline">
                         {getTitle()}
@@ -34,7 +37,19 @@ export default function DashboardPage() {
                         {getDescription()}
                     </p>
                 </div>
-                <Button>Generar Reporte Mensual</Button>
+                 <TooltipProvider>
+                    <Tooltip>
+                        <TooltipTrigger asChild>
+                            <Button variant="outline" size="icon">
+                                <Download className="h-4 w-4" />
+                                <span className="sr-only">Generar Reporte Mensual</span>
+                            </Button>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                            <p>Generar Reporte Mensual</p>
+                        </TooltipContent>
+                    </Tooltip>
+                </TooltipProvider>
             </div>
 
             <StatsCards />
