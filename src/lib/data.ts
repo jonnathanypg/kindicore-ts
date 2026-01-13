@@ -93,8 +93,16 @@ export const developmentChartConfig = {
   },
 } satisfies ChartConfig;
 
+export type ChildRecord = {
+  id: string;
+  name: string;
+  age: string;
+  center: string;
+  lastCheck: string;
+  status: "Activo" | "Inactivo";
+}
 
-export const childrenRecords = [
+export const childrenRecords: ChildRecord[] = [
   { id: "CI-0123", name: "Ana Lucía Pérez", age: "3 años", center: "Centro Bahía", lastCheck: "2024-05-15", status: "Activo" },
   { id: "CI-0456", name: "Juan José García", age: "4 años", center: "Centro Guasmo", lastCheck: "2024-05-12", status: "Activo" },
   { id: "CI-0789", name: "María Emilia Torres", age: "2 años", center: "Centro Bahía", lastCheck: "2024-05-20", status: "Activo" },

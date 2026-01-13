@@ -21,7 +21,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { MoreHorizontal, UserPlus, FileEdit, Trash2 } from "lucide-react";
-import { childrenRecords } from "@/lib/data";
+import { childrenRecords as initialChildrenRecords, type ChildRecord } from "@/lib/data";
 import { Input } from "../ui/input";
 import {
   Select,
@@ -31,6 +31,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useRole } from "@/hooks/use-role";
+import { ChildRecordForm } from "./child-record-form";
 
 const statusVariantMap: { [key: string]: "default" | "outline" } = {
   Activo: "default",
@@ -39,9 +40,28 @@ const statusVariantMap: { [key: string]: "default" | "outline" } = {
 
 export function RegisterClient() {
   const { role, center } = useRole();
-  const [records, setRecords] = useState(childrenRecords);
+  const [records, setRecords] = useState<ChildRecord[]>(initialChildrenRecords);
   const [filter, setFilter] = useState("");
   const [centerFilter, setCenterFilter] = useState(role === 'admin' ? "all" : center || "all");
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingRecord, setEditingRecord] = useState<ChildRecord | null>(null);
+
+  const handleOpenForm = (record: ChildRecord | null = null) => {
+    setEditingRecord(record);
+    setIsFormOpen(true);
+  };
+
+  const handleSaveRecord = (record: ChildRecord) => {
+    if (editingRecord) {
+      // Update existing record
+      setRecords(records.map(r => r.id === record.id ? record : r));
+    } else {
+      // Add new record
+      setRecords([record, ...records]);
+    }
+    setIsFormOpen(false);
+    setEditingRecord(null);
+  };
 
   const filteredRecords = records.filter(
     (record) =>
@@ -52,6 +72,7 @@ export function RegisterClient() {
   );
 
   return (
+    <>
     <Card>
       <CardContent className="pt-6">
         <div className="flex flex-col md:flex-row items-center justify-between mb-4 gap-4">
@@ -74,7 +95,7 @@ export function RegisterClient() {
                         </SelectContent>
                     </Select>
                 )}
-                <Button className="w-full sm:w-auto">
+                <Button className="w-full sm:w-auto" onClick={() => handleOpenForm()}>
                     <UserPlus className="mr-2" />
                     Registrar Niño/a
                 </Button>
@@ -118,7 +139,7 @@ export function RegisterClient() {
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent align="end" className="bg-background/80 backdrop-blur-lg border-border/30">
                                 <DropdownMenuLabel>Acciones</DropdownMenuLabel>
-                                <DropdownMenuItem>
+                                <DropdownMenuItem onClick={() => handleOpenForm(record)}>
                                     <FileEdit className="mr-2 h-4 w-4" />
                                     Editar Ficha
                                 </DropdownMenuItem>
@@ -152,7 +173,7 @@ export function RegisterClient() {
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end" className="bg-background/80 backdrop-blur-lg border-border/30">
                             <DropdownMenuLabel>Acciones</DropdownMenuLabel>
-                            <DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => handleOpenForm(record)}>
                                 <FileEdit className="mr-2 h-4 w-4" />
                                 Editar Ficha
                             </DropdownMenuItem>
@@ -173,5 +194,12 @@ export function RegisterClient() {
         </div>
       </CardContent>
     </Card>
+     <ChildRecordForm
+        isOpen={isFormOpen}
+        onOpenChange={setIsFormOpen}
+        onSave={handleSaveRecord}
+        record={editingRecord}
+      />
+    </>
   );
 }
