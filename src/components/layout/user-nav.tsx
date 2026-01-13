@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import Image from "next/image"
-import { UserProfileDialog } from "./user-profile-dialog"
+import { UserProfileClient } from "./user-profile-client"
 
 export function UserNav() {
     const userAvatar = PlaceHolderImages.find(p => p.id === 'user-avatar');
@@ -36,16 +36,16 @@ export function UserNav() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <UserProfileDialog>
+          <UserProfileClient>
             <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
               Perfil
             </DropdownMenuItem>
-          </UserProfileDialog>
-           <UserProfileDialog>
+          </UserProfileClient>
+           <UserProfileClient>
             <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
               Ajustes
             </DropdownMenuItem>
-          </UserProfileDialog>
+          </UserProfileClient>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem>

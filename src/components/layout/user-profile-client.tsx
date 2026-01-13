@@ -15,7 +15,7 @@ import { Label } from "../ui/label"
 import { Input } from "../ui/input"
 import { Button } from "../ui/button"
 
-export function UserProfileDialog({ children }: { children: React.ReactNode }) {
+export function UserProfileClient({ children }: { children: React.ReactNode }) {
   const userAvatar = PlaceHolderImages.find(p => p.id === 'user-avatar');
 
   return (
