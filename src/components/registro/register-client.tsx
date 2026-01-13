@@ -20,7 +20,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { MoreHorizontal, UserPlus, FileEdit, Trash2 } from "lucide-react";
+import { MoreHorizontal, FileEdit, Trash2, UserPlus } from "lucide-react";
 import { childrenRecords as initialChildrenRecords, type ChildRecord } from "@/lib/data";
 import { Input } from "../ui/input";
 import {
@@ -31,7 +31,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useRole } from "@/hooks/use-role";
-import { ChildRecordForm, type ChildRecordFormValues } from "./child-record-form";
+import { CreateEditChildDialog } from "./create-edit-child-dialog";
 
 const statusVariantMap: { [key: string]: "default" | "outline" } = {
   Activo: "default",
@@ -43,31 +43,20 @@ export function RegisterClient() {
   const [records, setRecords] = useState<ChildRecord[]>(initialChildrenRecords);
   const [filter, setFilter] = useState("");
   const [centerFilter, setCenterFilter] = useState(role === 'admin' ? "all" : center || "all");
-  const [isFormOpen, setIsFormOpen] = useState(false);
-  const [editingRecord, setEditingRecord] = useState<ChildRecord | null>(null);
 
-  const handleOpenForm = (record: ChildRecord | null = null) => {
-    setEditingRecord(record);
-    setIsFormOpen(true);
-  };
-
-  const handleSaveRecord = (data: ChildRecordFormValues) => {
-    const recordWithDate: ChildRecord = {
-      ...data,
-      lastCheck: new Date().toISOString().split('T')[0]
-    };
-
-    if (editingRecord) {
-      setRecords(records.map(r => r.id === editingRecord.id ? { ...recordWithDate, id: editingRecord.id } : r));
+  const handleSaveRecord = (data: ChildRecord) => {
+    if (records.find(r => r.id === data.id)) {
+      // It's an edit
+      setRecords(records.map(r => r.id === data.id ? data : r));
     } else {
+      // It's a new record
       const newRecordWithId = {
-        ...recordWithDate,
-        id: `CI-${Math.floor(100000 + Math.random() * 900000)}`
+        ...data,
+        id: `CI-${Math.floor(100000 + Math.random() * 900000)}`,
+        lastCheck: new Date().toISOString().split('T')[0]
       }
       setRecords([newRecordWithId, ...records]);
     }
-    setIsFormOpen(false);
-    setEditingRecord(null);
   };
 
   const filteredRecords = records.filter(
@@ -79,7 +68,6 @@ export function RegisterClient() {
   );
 
   return (
-    <>
     <Card>
       <CardContent className="pt-6">
         <div className="flex flex-col md:flex-row items-center justify-between mb-4 gap-4">
@@ -102,10 +90,12 @@ export function RegisterClient() {
                         </SelectContent>
                     </Select>
                 )}
-                <Button className="w-full sm:w-auto" onClick={() => handleOpenForm()}>
-                    <UserPlus className="mr-2" />
-                    Registrar Niño/a
-                </Button>
+                <CreateEditChildDialog onSave={handleSaveRecord}>
+                    <Button className="w-full sm:w-auto">
+                        <UserPlus className="mr-2" />
+                        Registrar Niño/a
+                    </Button>
+                </CreateEditChildDialog>
             </div>
         </div>
         <div className="border rounded-md overflow-hidden bg-card/50 border-border/20 backdrop-blur-lg">
@@ -146,10 +136,12 @@ export function RegisterClient() {
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent align="end" className="bg-background/80 backdrop-blur-lg border-border/30">
                                 <DropdownMenuLabel>Acciones</DropdownMenuLabel>
-                                <DropdownMenuItem onClick={() => handleOpenForm(record)}>
-                                    <FileEdit className="mr-2 h-4 w-4" />
-                                    Editar Ficha
-                                </DropdownMenuItem>
+                                <CreateEditChildDialog onSave={handleSaveRecord} recordToEdit={record}>
+                                    <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                                        <FileEdit className="mr-2 h-4 w-4" />
+                                        Editar Ficha
+                                    </DropdownMenuItem>
+                                </CreateEditChildDialog>
                                 <DropdownMenuItem>Ver Historial</DropdownMenuItem>
                                 <DropdownMenuSeparator />
                                 <DropdownMenuItem className="text-destructive">
@@ -180,10 +172,12 @@ export function RegisterClient() {
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end" className="bg-background/80 backdrop-blur-lg border-border/30">
                             <DropdownMenuLabel>Acciones</DropdownMenuLabel>
-                            <DropdownMenuItem onClick={() => handleOpenForm(record)}>
-                                <FileEdit className="mr-2 h-4 w-4" />
-                                Editar Ficha
-                            </DropdownMenuItem>
+                             <CreateEditChildDialog onSave={handleSaveRecord} recordToEdit={record}>
+                                <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                                    <FileEdit className="mr-2 h-4 w-4" />
+                                    Editar Ficha
+                                </DropdownMenuItem>
+                            </CreateEditChildDialog>
                             <DropdownMenuItem>Ver Historial</DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem className="text-destructive">
@@ -201,13 +195,5 @@ export function RegisterClient() {
         </div>
       </CardContent>
     </Card>
-    
-    <ChildRecordForm
-        isOpen={isFormOpen}
-        onOpenChange={setIsFormOpen}
-        onSubmit={handleSaveRecord}
-        initialData={editingRecord}
-    />
-    </>
   );
 }

@@ -111,13 +111,23 @@ export const childrenRecords: ChildRecord[] = [
   { id: "CI-1415", name: "Luis Felipe Mendoza", age: "4 años", center: "Centro Guasmo", lastCheck: "2024-05-10", status: "Activo" },
 ];
 
-export const attendanceData = [
-  { id: "CI-0123", name: "Ana Lucía Pérez", status: "Presente", time: "08:05 AM", center: "Centro Bahía" },
-  { id: "CI-0456", name: "Juan José García", status: "Ausente", time: null, center: "Centro Guasmo" },
-  { id: "CI-0789", name: "María Emilia Torres", status: "Presente", time: "08:15 AM", center: "Centro Bahía" },
-  { id: "CI-1213", name: "Sofía Valentina Vera", status: "Presente", time: "07:55 AM", center: "Centro Bahía" },
-  { id: "CI-1415", name: "Luis Felipe Mendoza", status: "Retraso", time: "08:35 AM", center: "Centro Guasmo" },
-];
+// Key is 'yyyy-MM-dd'
+type AttendanceRecord = { childId: string, status: "Presente" | "Ausente" | "Retraso", time: string | null };
+export const attendanceData: { [key: string]: AttendanceRecord[] } = {
+  "2024-07-28": [
+    { childId: "CI-0123", status: "Presente", time: "08:05 AM" },
+    { childId: "CI-0456", status: "Ausente", time: null },
+    { childId: "CI-0789", status: "Presente", time: "08:15 AM" },
+    { childId: "CI-1213", status: "Presente", time: "07:55 AM" },
+    { childId: "CI-1415", status: "Retraso", time: "08:35 AM" },
+  ],
+  "2024-07-27": [
+    { childId: "CI-0123", status: "Presente", time: "08:00 AM" },
+    { childId: "CI-0456", status: "Presente", time: "08:20 AM" },
+    { childId: "CI-0789", status: "Ausente", time: null },
+  ]
+};
+
 
 export const notifications = [
     { id: 1, title: "Alerta de Nutrición", description: "Bajo peso detectado en 3 niños del Centro Guasmo. Requiere intervención.", type: "Alerta", time: "Hace 15m", read: false },
