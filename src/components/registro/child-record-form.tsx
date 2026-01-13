@@ -1,6 +1,8 @@
 "use client";
 
-import { useFormContext } from 'react-hook-form';
+import { useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Button } from "@/components/ui/button";
 import {
@@ -17,7 +19,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { type ChildRecord } from '@/lib/data';
 
 export const formSchema = z.object({
-  id: z.string().min(1, 'La Cédula es requerida'),
+  id: z.string(), // ID is not editable, so no validation needed here
   name: z.string().min(3, 'El nombre es requerido'),
   age: z.string().min(1, 'La edad es requerida'),
   center: z.string().min(1, 'El centro es requerido'),
@@ -30,11 +32,36 @@ interface ChildRecordFormProps {
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
   onSubmit: (values: ChildRecordFormValues) => void;
-  isEditing: boolean;
+  initialData: ChildRecord | null;
 }
 
-export function ChildRecordForm({ isOpen, onOpenChange, onSubmit, isEditing }: ChildRecordFormProps) {
-  const form = useFormContext<ChildRecordFormValues>();
+export function ChildRecordForm({ isOpen, onOpenChange, onSubmit, initialData }: ChildRecordFormProps) {
+  const isEditing = !!initialData;
+
+  const form = useForm<ChildRecordFormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      id: '',
+      name: '',
+      age: '',
+      center: 'Centro Bahía',
+      status: 'Activo',
+    },
+  });
+
+  useEffect(() => {
+    if (initialData) {
+      form.reset(initialData);
+    } else {
+      form.reset({
+        id: '',
+        name: '',
+        age: '',
+        center: 'Centro Bahía',
+        status: 'Activo',
+      });
+    }
+  }, [initialData, form]);
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
@@ -47,19 +74,21 @@ export function ChildRecordForm({ isOpen, onOpenChange, onSubmit, isEditing }: C
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-4">
-            <FormField
-              control={form.control}
-              name="id"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Cédula de Identidad</FormLabel>
-                  <FormControl>
-                    <Input placeholder="CI-1234" {...field} disabled={isEditing} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+            {isEditing && (
+              <FormField
+                control={form.control}
+                name="id"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Cédula de Identidad</FormLabel>
+                    <FormControl>
+                      <Input {...field} disabled />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
             <FormField
               control={form.control}
               name="name"

@@ -1,8 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { useForm, FormProvider } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
 import {
   Table,
   TableBody,
@@ -33,7 +31,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useRole } from "@/hooks/use-role";
-import { ChildRecordForm, formSchema, type ChildRecordFormValues } from "./child-record-form";
+import { ChildRecordForm, type ChildRecordFormValues } from "./child-record-form";
 
 const statusVariantMap: { [key: string]: "default" | "outline" } = {
   Activo: "default",
@@ -46,50 +44,30 @@ export function RegisterClient() {
   const [filter, setFilter] = useState("");
   const [centerFilter, setCenterFilter] = useState(role === 'admin' ? "all" : center || "all");
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const [isEditing, setIsEditing] = useState(false);
-
-  const form = useForm<ChildRecordFormValues>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      id: '',
-      name: '',
-      age: '',
-      center: 'Centro Bahía',
-      status: 'Activo',
-    },
-  });
+  const [editingRecord, setEditingRecord] = useState<ChildRecord | null>(null);
 
   const handleOpenForm = (record: ChildRecord | null = null) => {
-    if (record) {
-      setIsEditing(true);
-      form.reset(record);
-    } else {
-      setIsEditing(false);
-      form.reset({
-        id: `CI-${Math.floor(100000 + Math.random() * 900000)}`,
-        name: '',
-        age: '',
-        center: role === 'admin' ? 'Centro Bahía' : center || 'Centro Bahía',
-        status: 'Activo'
-      });
-    }
+    setEditingRecord(record);
     setIsFormOpen(true);
   };
 
   const handleSaveRecord = (data: ChildRecordFormValues) => {
-    const recordWithDate = {
-        ...data,
-        lastCheck: new Date().toISOString().split('T')[0]
+    const recordWithDate: ChildRecord = {
+      ...data,
+      lastCheck: new Date().toISOString().split('T')[0]
     };
 
-    if (isEditing) {
-      // Update existing record
-      setRecords(records.map(r => r.id === recordWithDate.id ? recordWithDate : r));
+    if (editingRecord) {
+      setRecords(records.map(r => r.id === editingRecord.id ? { ...recordWithDate, id: editingRecord.id } : r));
     } else {
-      // Add new record
-      setRecords([recordWithDate, ...records]);
+      const newRecordWithId = {
+        ...recordWithDate,
+        id: `CI-${Math.floor(100000 + Math.random() * 900000)}`
+      }
+      setRecords([newRecordWithId, ...records]);
     }
     setIsFormOpen(false);
+    setEditingRecord(null);
   };
 
   const filteredRecords = records.filter(
@@ -223,14 +201,14 @@ export function RegisterClient() {
         </div>
       </CardContent>
     </Card>
-     <FormProvider {...form}>
+     {isFormOpen && (
         <ChildRecordForm
             isOpen={isFormOpen}
             onOpenChange={setIsFormOpen}
             onSubmit={handleSaveRecord}
-            isEditing={isEditing}
+            initialData={editingRecord}
         />
-     </FormProvider>
+     )}
     </>
   );
 }
