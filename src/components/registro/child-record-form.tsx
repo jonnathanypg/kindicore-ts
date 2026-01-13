@@ -50,18 +50,20 @@ export function ChildRecordForm({ isOpen, onOpenChange, onSubmit, initialData }:
   });
 
   useEffect(() => {
-    if (initialData) {
-      form.reset(initialData);
-    } else {
-      form.reset({
-        id: '',
-        name: '',
-        age: '',
-        center: 'Centro Bahía',
-        status: 'Activo',
-      });
+    if (isOpen) {
+      if (initialData) {
+        form.reset(initialData);
+      } else {
+        form.reset({
+          id: '',
+          name: '',
+          age: '',
+          center: 'Centro Bahía',
+          status: 'Activo',
+        });
+      }
     }
-  }, [initialData, form]);
+  }, [initialData, isOpen, form]);
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>

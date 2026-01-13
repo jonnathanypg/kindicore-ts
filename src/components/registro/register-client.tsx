@@ -201,14 +201,13 @@ export function RegisterClient() {
         </div>
       </CardContent>
     </Card>
-     {isFormOpen && (
-        <ChildRecordForm
-            isOpen={isFormOpen}
-            onOpenChange={setIsFormOpen}
-            onSubmit={handleSaveRecord}
-            initialData={editingRecord}
-        />
-     )}
+    
+    <ChildRecordForm
+        isOpen={isFormOpen}
+        onOpenChange={setIsFormOpen}
+        onSubmit={handleSaveRecord}
+        initialData={editingRecord}
+    />
     </>
   );
 }
