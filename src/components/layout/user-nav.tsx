@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import Image from "next/image"
+import { UserProfileDialog } from "./user-profile-dialog"
 
 export function UserNav() {
     const userAvatar = PlaceHolderImages.find(p => p.id === 'user-avatar');
@@ -35,12 +36,16 @@ export function UserNav() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuItem>
-            Perfil
-          </DropdownMenuItem>
-          <DropdownMenuItem>
-            Ajustes
-          </DropdownMenuItem>
+          <UserProfileDialog>
+            <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+              Perfil
+            </DropdownMenuItem>
+          </UserProfileDialog>
+           <UserProfileDialog>
+            <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+              Ajustes
+            </DropdownMenuItem>
+          </UserProfileDialog>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem>
