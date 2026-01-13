@@ -1,8 +1,6 @@
 "use client";
 
-import { useEffect } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
+import { useFormContext } from 'react-hook-form';
 import * as z from 'zod';
 import { Button } from "@/components/ui/button";
 import {
@@ -14,12 +12,11 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { type ChildRecord } from '@/lib/data';
 
-const formSchema = z.object({
+export const formSchema = z.object({
   id: z.string().min(1, 'La Cédula es requerida'),
   name: z.string().min(3, 'El nombre es requerido'),
   age: z.string().min(1, 'La edad es requerida'),
@@ -27,57 +24,25 @@ const formSchema = z.object({
   status: z.enum(['Activo', 'Inactivo']),
 });
 
-type ChildRecordFormValues = z.infer<typeof formSchema>;
+export type ChildRecordFormValues = z.infer<typeof formSchema>;
 
 interface ChildRecordFormProps {
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
-  onSave: (record: ChildRecord) => void;
-  record: ChildRecord | null;
+  onSubmit: (values: ChildRecordFormValues) => void;
+  isEditing: boolean;
 }
 
-export function ChildRecordForm({ isOpen, onOpenChange, onSave, record }: ChildRecordFormProps) {
-  const form = useForm<ChildRecordFormValues>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      id: '',
-      name: '',
-      age: '',
-      center: 'Centro Bahía',
-      status: 'Activo',
-      ...record,
-    },
-  });
-
-  useEffect(() => {
-    if (record) {
-      form.reset(record);
-    } else {
-      form.reset({
-        id: `CI-${Math.floor(1000 + Math.random() * 9000)}`,
-        name: '',
-        age: '',
-        center: 'Centro Bahía',
-        status: 'Activo'
-      });
-    }
-  }, [record, form, isOpen]);
-
-
-  const onSubmit = (data: ChildRecordFormValues) => {
-    onSave({
-        ...data,
-        lastCheck: new Date().toISOString().split('T')[0] // or keep existing
-    });
-  };
+export function ChildRecordForm({ isOpen, onOpenChange, onSubmit, isEditing }: ChildRecordFormProps) {
+  const form = useFormContext<ChildRecordFormValues>();
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[425px] bg-background/80 backdrop-blur-lg">
         <DialogHeader>
-          <DialogTitle>{record ? 'Editar Ficha' : 'Registrar Nuevo Niño/a'}</DialogTitle>
+          <DialogTitle>{isEditing ? 'Editar Ficha' : 'Registrar Nuevo Niño/a'}</DialogTitle>
           <DialogDescription>
-            {record ? 'Modifique los datos del registro.' : 'Complete los datos para el nuevo registro.'}
+            {isEditing ? 'Modifique los datos del registro.' : 'Complete los datos para el nuevo registro.'}
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
@@ -89,7 +54,7 @@ export function ChildRecordForm({ isOpen, onOpenChange, onSave, record }: ChildR
                 <FormItem>
                   <FormLabel>Cédula de Identidad</FormLabel>
                   <FormControl>
-                    <Input placeholder="CI-1234" {...field} disabled={!!record} />
+                    <Input placeholder="CI-1234" {...field} disabled={isEditing} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
