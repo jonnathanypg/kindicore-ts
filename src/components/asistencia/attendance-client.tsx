@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useMemo } from "react";
@@ -23,25 +22,13 @@ import { Check, X, Clock, UserCheck, UserX, UserClock } from "lucide-react";
 import { useRole } from "@/hooks/use-role";
 import { Calendar } from "@/components/ui/calendar";
 import { format } from 'date-fns';
-import { es } from 'date-fns/locale';
+import { es } from 'date-fns/locale/es';
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 type AttendanceStatus = "Presente" | "Ausente" | "Retraso";
 type AttendanceRecord = { childId: string, status: AttendanceStatus, time: string | null };
-
-const statusVariantMap: { [key in AttendanceStatus]: "default" | "destructive" | "secondary" } = {
-  Presente: "default",
-  Ausente: "destructive",
-  Retraso: "secondary",
-};
-
-const statusIconMap: { [key in AttendanceStatus]: React.ReactNode } = {
-  Presente: <UserCheck className="h-4 w-4" />,
-  Ausente: <UserX className="h-4 w-4" />,
-  Retraso: <UserClock className="h-4 w-4" />,
-};
 
 export function AttendanceClient() {
   const { role, center } = useRole();
@@ -90,10 +77,6 @@ export function AttendanceClient() {
     return record ? record.status : "No Registrado";
   };
   
-  const getChildById = (childId: string) => {
-      return childrenRecords.find(c => c.id === childId);
-  }
-
   const attendanceSummary = useMemo(() => {
     const summary = { Presente: 0, Ausente: 0, Retraso: 0, "No Registrado": 0 };
     filteredChildren.forEach(child => {
@@ -163,7 +146,8 @@ export function AttendanceClient() {
              <Card>
                 <CardHeader>
                     <CardTitle>Resumen del Día</CardTitle>
-                    <CardContent className="pt-4 space-y-2">
+                </CardHeader>
+                <CardContent className="pt-4 space-y-2">
                        <div className="flex justify-between items-center text-sm">
                            <span className="flex items-center gap-2 text-green-500"><UserCheck/> Presentes:</span>
                            <span className="font-bold">{attendanceSummary.Presente}</span>
@@ -181,8 +165,7 @@ export function AttendanceClient() {
                            <span className="font-bold">{attendanceSummary["No Registrado"]}</span>
                        </div>
                     </CardContent>
-                </CardHeader>
-            </Card>
+             </Card>
         </div>
         <div className="lg:col-span-2">
             <Card>
