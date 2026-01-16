@@ -1,8 +1,7 @@
 
 "use client";
 
-import { useActionState } from "react";
-import { useFormStatus } from "react-dom";
+import { useFormState, useFormStatus } from "react-dom";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -26,7 +25,7 @@ function SubmitButton() {
 }
 
 export function AnalysisClient() {
-  const [state, formAction] = useActionState(handleAnalysisQuery, initialState);
+  const [state, formAction] = useFormState(handleAnalysisQuery, initialState);
 
   return (
     <div className="grid gap-6">
