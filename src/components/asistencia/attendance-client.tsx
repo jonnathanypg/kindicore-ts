@@ -6,7 +6,6 @@ import { format } from 'date-fns';
 import { Check, X, Clock, UserCheck, UserX, UserClock } from "lucide-react";
 
 import { useRole } from "@/hooks/use-role";
-import { attendanceData as initialAttendanceData, childrenRecords } from "@/lib/data";
 
 import { Calendar } from "@/components/ui/calendar";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -29,9 +28,34 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
+// Data moved directly into the component file to isolate from shared module issues.
+const childrenRecords = [
+  { id: "CI-0123", name: "Ana Lucía Pérez", age: "3 años", center: "Centro Bahía", lastCheck: "2024-05-15", status: "Activo" as const },
+  { id: "CI-0456", name: "Juan José García", age: "4 años", center: "Centro Guasmo", lastCheck: "2024-05-12", status: "Activo" as const },
+  { id: "CI-0789", name: "María Emilia Torres", age: "2 años", center: "Centro Bahía", lastCheck: "2024-05-20", status: "Activo" as const },
+  { id: "CI-1011", name: "Carlos David Romero", age: "3 años", center: "Centro Guasmo", lastCheck: "2024-05-18", status: "Inactivo" as const },
+  { id: "CI-1213", name: "Sofía Valentina Vera", age: "5 años", center: "Centro Bahía", lastCheck: "2024-05-21", status: "Activo" as const },
+  { id: "CI-1415", name: "Luis Felipe Mendoza", age: "4 años", center: "Centro Guasmo", lastCheck: "2024-05-10", status: "Activo" as const },
+];
+
+type AttendanceRecord = { childId: string, status: "Presente" | "Ausente" | "Retraso", time: string | null };
+const initialAttendanceData: { [key: string]: AttendanceRecord[] } = {
+  "2024-07-28": [
+    { childId: "CI-0123", status: "Presente", time: "08:05 AM" },
+    { childId: "CI-0456", status: "Ausente", time: null },
+    { childId: "CI-0789", status: "Presente", time: "08:15 AM" },
+    { childId: "CI-1213", status: "Presente", time: "07:55 AM" },
+    { childId: "CI-1415", status: "Retraso", time: "08:35 AM" },
+  ],
+  "2024-07-27": [
+    { childId: "CI-0123", status: "Presente", time: "08:00 AM" },
+    { childId: "CI-0456", status: "Presente", time: "08:20 AM" },
+    { childId: "CI-0789", status: "Ausente", time: null },
+  ]
+};
+
 
 type AttendanceStatus = "Presente" | "Ausente" | "Retraso";
-type AttendanceRecord = { childId: string, status: AttendanceStatus, time: string | null };
 
 export function AttendanceClient() {
   const { role, center } = useRole();
