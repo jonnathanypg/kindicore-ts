@@ -114,17 +114,6 @@ export function AttendanceClient() {
     return summary;
   }, [filteredChildren, getChildStatus]);
 
-  const DayContent = React.useCallback((props: {date: Date, children: React.ReactNode}) => {
-      const dateKey = format(props.date, 'yyyy-MM-dd');
-      const hasData = !!attendance[dateKey];
-      return (
-      <div className="relative w-full h-full flex items-center justify-center">
-          {props.children}
-          {hasData && <span className="absolute bottom-1 w-1 h-1 bg-primary rounded-full" />}
-      </div>
-      );
-  }, [attendance]);
-
   return (
     <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-3">
         <div className="lg:col-span-1 flex flex-col gap-6">
@@ -138,7 +127,6 @@ export function AttendanceClient() {
                         className="rounded-md border"
                         disabled={(date) => date > new Date() || date < new Date("2020-01-01")}
                         initialFocus
-                        components={{ DayContent }}
                     />
                 </CardContent>
             </Card>
