@@ -15,7 +15,6 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import { developmentChartData } from '@/lib/data';
 
 const AiPoweredDataAnalysisInputSchema = z.object({
   question: z
@@ -46,6 +45,16 @@ export async function aiPoweredDataAnalysis(
 ): Promise<AiPoweredDataAnalysisOutput> {
   return aiPoweredDataAnalysisFlow(input);
 }
+
+// This mock data is now isolated within the server flow.
+const developmentChartData = [
+  { area: "Motricidad", "Centro Bahía": 82, "Centro Guasmo": 75, date: "2024-01" },
+  { area: "Lenguaje", "Centro Bahía": 78, "Centro Guasmo": 85, date: "2024-02" },
+  { area: "Socio-Afectivo", "Centro Bahía": 90, "Centro Guasmo": 88, date: "2024-03" },
+  { area: "Cognitivo", "Centro Bahía": 85, "Centro Guasmo": 80, date: "2024-04" },
+  { area: "Adaptativo", "Centro Bahía": 75, "Centro Guasmo": 78, date: "2024-05" },
+];
+
 
 // Mock database query tool
 const dataQueryTool = ai.defineTool({
