@@ -22,7 +22,7 @@ import { Check, X, Clock, UserCheck, UserX, UserClock } from "lucide-react";
 import { useRole } from "@/hooks/use-role";
 import { Calendar } from "@/components/ui/calendar";
 import { format } from 'date-fns';
-import { es } from 'date-fns/locale/es';
+// import { es } from 'date-fns/locale/es';
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -99,7 +99,6 @@ export function AttendanceClient() {
                         selected={selectedDate}
                         onSelect={handleDateChange}
                         className="rounded-md border"
-                        locale={es}
                         disabled={(date) => date > new Date() || date < new Date("2020-01-01")}
                         initialFocus
                         modifiers={{
@@ -170,7 +169,7 @@ export function AttendanceClient() {
         <div className="lg:col-span-2">
             <Card>
                 <CardHeader>
-                    <CardTitle>Registro de Asistencia - {format(selectedDate, "PPP", { locale: es })}</CardTitle>
+                    <CardTitle>Registro de Asistencia - {format(selectedDate, "PPP")}</CardTitle>
                 </CardHeader>
                 <CardContent>
                      <ScrollArea className="h-[600px]">
