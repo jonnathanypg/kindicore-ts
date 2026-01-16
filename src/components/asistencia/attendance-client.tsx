@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import * as React from "react";
 import {
   Table,
   TableBody,
@@ -22,7 +22,6 @@ import { Check, X, Clock, UserCheck, UserX, UserClock } from "lucide-react";
 import { useRole } from "@/hooks/use-role";
 import { Calendar } from "@/components/ui/calendar";
 import { format } from 'date-fns';
-// import { es } from 'date-fns/locale/es';
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -32,9 +31,9 @@ type AttendanceRecord = { childId: string, status: AttendanceStatus, time: strin
 
 export function AttendanceClient() {
   const { role, center } = useRole();
-  const [attendance, setAttendance] = useState<{ [key: string]: AttendanceRecord[] }>(initialAttendanceData);
-  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
-  const [centerFilter, setCenterFilter] = useState(role === 'admin' ? "all" : center || "all");
+  const [attendance, setAttendance] = React.useState<{ [key: string]: AttendanceRecord[] }>(initialAttendanceData);
+  const [selectedDate, setSelectedDate] = React.useState<Date>(new Date());
+  const [centerFilter, setCenterFilter] = React.useState(role === 'admin' ? "all" : center || "all");
 
   const handleDateChange = (date: Date | undefined) => {
     if (date) {
@@ -64,7 +63,7 @@ export function AttendanceClient() {
     });
   };
 
-  const filteredChildren = useMemo(() => childrenRecords.filter(child =>
+  const filteredChildren = React.useMemo(() => childrenRecords.filter(child =>
     (centerFilter === "all" || child.center === centerFilter) &&
     (role === 'admin' || child.center === center)
   ), [centerFilter, role, center]);
@@ -77,7 +76,7 @@ export function AttendanceClient() {
     return record ? record.status : "No Registrado";
   };
   
-  const attendanceSummary = useMemo(() => {
+  const attendanceSummary = React.useMemo(() => {
     const summary = { Presente: 0, Ausente: 0, Retraso: 0, "No Registrado": 0 };
     filteredChildren.forEach(child => {
         const status = getChildStatus(child.id);
