@@ -1,6 +1,7 @@
+
 "use client";
 
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo } from "react";
 import {
   Table,
   TableBody,
@@ -9,8 +10,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Select,
@@ -20,16 +19,14 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { attendanceData as initialAttendanceData, childrenRecords } from "@/lib/data";
-import { Check, X, Clock, Calendar as CalendarIcon, UserCheck, UserX, UserClock } from "lucide-react";
+import { Check, X, Clock, UserCheck, UserX, UserClock } from "lucide-react";
 import { useRole } from "@/hooks/use-role";
-import { Calendar } from "@/components/ui/calendar"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { format, isSameDay } from 'date-fns';
+import { Calendar } from "@/components/ui/calendar";
+import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
-import { cn } from "@/lib/utils";
-import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
-import { Label } from "../ui/label";
-import { ScrollArea } from "../ui/scroll-area";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Label } from "@/components/ui/label";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 type AttendanceStatus = "Presente" | "Ausente" | "Retraso";
 type AttendanceRecord = { childId: string, status: AttendanceStatus, time: string | null };
