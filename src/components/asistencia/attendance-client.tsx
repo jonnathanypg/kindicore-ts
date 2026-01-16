@@ -1,6 +1,25 @@
+
 "use client";
 
 import * as React from "react";
+import { format } from 'date-fns';
+import { Check, X, Clock, UserCheck, UserX, UserClock } from "lucide-react";
+
+import { useRole } from "@/hooks/use-role";
+import { attendanceData as initialAttendanceData, childrenRecords } from "@/lib/data";
+
+import { Calendar } from "@/components/ui/calendar";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import {
   Table,
   TableBody,
@@ -9,22 +28,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { attendanceData as initialAttendanceData, childrenRecords } from "@/lib/data";
-import { Check, X, Clock, UserCheck, UserX, UserClock } from "lucide-react";
-import { useRole } from "@/hooks/use-role";
-import { Calendar } from "@/components/ui/calendar";
-import { format } from 'date-fns';
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Label } from "@/components/ui/label";
-import { ScrollArea } from "@/components/ui/scroll-area";
+
 
 type AttendanceStatus = "Presente" | "Ausente" | "Retraso";
 type AttendanceRecord = { childId: string, status: AttendanceStatus, time: string | null };
@@ -35,63 +39,73 @@ export function AttendanceClient() {
   const [selectedDate, setSelectedDate] = React.useState<Date>(new Date());
   const [centerFilter, setCenterFilter] = React.useState(role === 'admin' ? "all" : center || "all");
 
-  const handleDateChange = (date: Date | undefined) => {
+  const handleDateChange = React.useCallback((date: Date | undefined) => {
     if (date) {
       setSelectedDate(date);
     }
-  };
+  }, []);
 
-  const handleStatusChange = (childId: string, status: AttendanceStatus) => {
+  const handleStatusChange = React.useCallback((childId: string, status: AttendanceStatus) => {
     const dateKey = format(selectedDate, 'yyyy-MM-dd');
-    const todayAttendance = attendance[dateKey] || [];
-    const existingRecordIndex = todayAttendance.findIndex(rec => rec.childId === childId);
     const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    
+    setAttendance(prevAttendance => {
+        const todayAttendance = prevAttendance[dateKey] || [];
+        const existingRecordIndex = todayAttendance.findIndex(rec => rec.childId === childId);
+        let updatedRecords: AttendanceRecord[];
 
-    let updatedRecords: AttendanceRecord[];
+        if (existingRecordIndex > -1) {
+            updatedRecords = todayAttendance.map((rec, index) => 
+                index === existingRecordIndex ? { ...rec, status, time: status !== 'Ausente' ? time : null } : rec
+            );
+        } else {
+            updatedRecords = [...todayAttendance, { childId, status, time: status !== 'Ausente' ? time : null }];
+        }
 
-    if (existingRecordIndex > -1) {
-      updatedRecords = todayAttendance.map((rec, index) => 
-        index === existingRecordIndex ? { ...rec, status, time: status !== 'Ausente' ? time : null } : rec
-      );
-    } else {
-      updatedRecords = [...todayAttendance, { childId, status, time: status !== 'Ausente' ? time : null }];
-    }
-
-    setAttendance({
-      ...attendance,
-      [dateKey]: updatedRecords,
+        return { ...prevAttendance, [dateKey]: updatedRecords };
     });
-  };
+  }, [selectedDate]);
 
   const filteredChildren = React.useMemo(() => childrenRecords.filter(child =>
     (centerFilter === "all" || child.center === centerFilter) &&
     (role === 'admin' || child.center === center)
   ), [centerFilter, role, center]);
 
-  const selectedDateKey = format(selectedDate, 'yyyy-MM-dd');
-  const attendanceForSelectedDate = attendance[selectedDateKey] || [];
+  const attendanceForSelectedDate = React.useMemo(() => {
+      const dateKey = format(selectedDate, 'yyyy-MM-dd');
+      return attendance[dateKey] || [];
+  }, [selectedDate, attendance]);
 
-  const getChildStatus = (childId: string): AttendanceStatus | "No Registrado" => {
+  const getChildStatus = React.useCallback((childId: string): AttendanceStatus | "No Registrado" => {
     const record = attendanceForSelectedDate.find(a => a.childId === childId);
     return record ? record.status : "No Registrado";
-  };
+  }, [attendanceForSelectedDate]);
   
   const attendanceSummary = React.useMemo(() => {
-    const summary = { Presente: 0, Ausente: 0, Retraso: 0, "No Registrado": 0 };
+    const summary: Record<AttendanceStatus | "No Registrado", number> = { Presente: 0, Ausente: 0, Retraso: 0, "No Registrado": 0 };
     filteredChildren.forEach(child => {
         const status = getChildStatus(child.id);
         summary[status]++;
     });
     return summary;
-  }, [attendanceForSelectedDate, filteredChildren]);
+  }, [filteredChildren, getChildStatus]);
+
+  const DayContent = React.useCallback((props: {date: Date, children: React.ReactNode}) => {
+      const dateKey = format(props.date, 'yyyy-MM-dd');
+      const hasData = !!attendance[dateKey];
+      return (
+      <div className="relative w-full h-full flex items-center justify-center">
+          {props.children}
+          {hasData && <span className="absolute bottom-1 w-1 h-1 bg-primary rounded-full" />}
+      </div>
+      );
+  }, [attendance]);
 
   return (
     <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-3">
         <div className="lg:col-span-1 flex flex-col gap-6">
-            <Card>
-                <CardHeader>
-                    <CardTitle>Seleccionar Fecha</CardTitle>
-                </CardHeader>
+            <Card key="date-selector">
+                <CardHeader><CardTitle>Seleccionar Fecha</CardTitle></CardHeader>
                 <CardContent className="flex flex-col items-center">
                     <Calendar
                         mode="single"
@@ -100,38 +114,16 @@ export function AttendanceClient() {
                         className="rounded-md border"
                         disabled={(date) => date > new Date() || date < new Date("2020-01-01")}
                         initialFocus
-                        modifiers={{
-                           hasAttendance: Object.keys(attendance).map(dateStr => new Date(dateStr.replace(/-/g, '/'))) // Fix for timezone issues
-                        }}
-                        modifiersStyles={{
-                           hasAttendance: { position: 'relative' }
-                        }}
-                        components={{
-                            DayContent: (props) => {
-                                const { date } = props;
-                                const dateKey = format(date, 'yyyy-MM-dd');
-                                const hasData = !!attendance[dateKey];
-                                return (
-                                <div className="relative w-full h-full flex items-center justify-center">
-                                    {props.children}
-                                    {hasData && <span className="absolute bottom-1 w-1 h-1 bg-primary rounded-full" />}
-                                </div>
-                                );
-                            }
-                        }}
+                        components={{ DayContent }}
                     />
                 </CardContent>
             </Card>
             {role === 'admin' && (
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Filtrar por Centro</CardTitle>
-                    </CardHeader>
+                <Card key="center-filter">
+                    <CardHeader><CardTitle>Filtrar por Centro</CardTitle></CardHeader>
                     <CardContent>
                          <Select value={centerFilter} onValueChange={setCenterFilter}>
-                            <SelectTrigger className="w-full bg-background/50">
-                                <SelectValue placeholder="Filtrar por centro" />
-                            </SelectTrigger>
+                            <SelectTrigger className="w-full bg-background/50"><SelectValue placeholder="Filtrar por centro" /></SelectTrigger>
                             <SelectContent>
                                 <SelectItem value="all">Todos los Centros</SelectItem>
                                 <SelectItem value="Centro Bahía">Centro Bahía</SelectItem>
@@ -141,10 +133,8 @@ export function AttendanceClient() {
                     </CardContent>
                 </Card>
             )}
-             <Card>
-                <CardHeader>
-                    <CardTitle>Resumen del Día</CardTitle>
-                </CardHeader>
+             <Card key="summary">
+                <CardHeader><CardTitle>Resumen del Día</CardTitle></CardHeader>
                 <CardContent className="pt-4 space-y-2">
                        <div className="flex justify-between items-center text-sm">
                            <span className="flex items-center gap-2 text-green-500"><UserCheck/> Presentes:</span>
@@ -167,9 +157,7 @@ export function AttendanceClient() {
         </div>
         <div className="lg:col-span-2">
             <Card>
-                <CardHeader>
-                    <CardTitle>Registro de Asistencia - {format(selectedDate, "PPP")}</CardTitle>
-                </CardHeader>
+                <CardHeader><CardTitle>Registro de Asistencia - {format(selectedDate, "PPP")}</CardTitle></CardHeader>
                 <CardContent>
                      <ScrollArea className="h-[600px]">
                         <Table>
@@ -189,11 +177,7 @@ export function AttendanceClient() {
                                     <div className="text-sm text-muted-foreground">{child.center}</div>
                                     </TableCell>
                                     <TableCell>
-                                    <RadioGroup 
-                                        value={status} 
-                                        onValueChange={(value) => handleStatusChange(child.id, value as AttendanceStatus)}
-                                        className="flex space-x-4"
-                                    >
+                                    <RadioGroup value={status} onValueChange={(value) => handleStatusChange(child.id, value as AttendanceStatus)} className="flex space-x-4">
                                         <div className="flex items-center space-x-2">
                                             <RadioGroupItem value="Presente" id={`p-${child.id}`} />
                                             <Label htmlFor={`p-${child.id}`} className="flex items-center gap-1 cursor-pointer"><Check className="h-4 w-4"/> Presente</Label>
